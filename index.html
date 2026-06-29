@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE | Protecting Aquatic Life & Ecosystems</title>
+<meta name="description" content="AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE (ATES) is a non-profit, non-political organisation protecting aquatic biodiversity and ecosystems through research, conservation, community engagement, and evidence-based policy advocacy across Nigeria and West Africa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+/* ── RESET & BASE ──────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body { font-family: 'Inter', sans-serif; color: #1e293b; background: #fff; overflow-x: hidden; }
+img { max-width: 100%; display: block; }
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+button { cursor: pointer; font-family: inherit; border: none; outline: none; }
+
+/* ── VARIABLES ─────────────────────────────────────────────────── */
+:root {
+  --deep: #062a47;
+  --ocean: #0a4d76;
+  --teal: #0d9488;
+  --cyan: #06b6d4;
+  --aqua: #22d3ee;
+  --light: #f0f9ff;
+  --accent: #f59e0b;
+  --text: #1e293b;
+  --muted: #64748b;
+  --white: #ffffff;
+  --radius: 12px;
+  --shadow: 0 4px 24px rgba(6,42,71,0.10);
+  --shadow-lg: 0 16px 48px rgba(6,42,71,0.18);
+}
+
+/* ── UTILITIES ─────────────────────────────────────────────────── */
+.container { max-width: 1200px; margin: 0 auto; padding: 0 32px; }
+.section { padding: 72px 0; }
+.label-tag { display: inline-flex; align-items: center; gap: 8px; font-size: 10px; font-weight: 700; letter-spacing: 3.5px; text-transform: uppercase; color: var(--teal); background: rgba(13,148,136,.07); padding: 7px 18px; border-radius: 40px; margin-bottom: 24px; border: 1px solid rgba(13,148,136,.18); }
+.section-title { font-family: 'Playfair Display', serif; font-size: clamp(32px, 4vw, 52px); font-weight: 700; color: var(--deep); line-height: 1.12; margin-bottom: 22px; letter-spacing: -.5px; }
+.section-sub { font-size: 17px; color: var(--muted); line-height: 1.8; max-width: 620px; }
+.text-center { text-align: center; }
+.text-center .section-sub { margin: 0 auto; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+.btn { display: inline-flex; align-items: center; gap: 10px; padding: 15px 36px; border-radius: 8px; font-size: 15px; font-weight: 700; transition: all .3s; letter-spacing: .5px; }
+.btn-primary { background: var(--teal); color: #fff; box-shadow: 0 4px 20px rgba(13,148,136,.3); }
+.btn-primary:hover { background: #0a7a70; transform: translateY(-3px); box-shadow: 0 10px 32px rgba(13,148,136,.45); }
+.btn-outline { background: rgba(255,255,255,.08); color: #fff; border: 2px solid rgba(255,255,255,.5); backdrop-filter: blur(4px); }
+.btn-outline:hover { background: rgba(255,255,255,.15); border-color: #fff; transform: translateY(-2px); }
+.btn-dark { background: var(--deep); color: #fff; }
+.btn-dark:hover { background: var(--ocean); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(6,42,71,.3); }
+.fade-up { opacity: 0; transform: translateY(32px); transition: opacity .7s ease, transform .7s ease; }
+.fade-up.visible { opacity: 1; transform: translateY(0); }
+
+/* ── NAV ───────────────────────────────────────────────────────── */
+#navbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  padding: 6px 0;
+  background: rgba(6,42,71,.96);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 2px 24px rgba(0,0,0,.2);
+}
+#navbar.scrolled {
+  background: rgba(6,42,71,.96);
+  backdrop-filter: blur(12px);
+  padding: 6px 0;
+  box-shadow: 0 2px 24px rgba(0,0,0,.2);
+}
+.nav-inner { display: flex; align-items: center; justify-content: space-between; }
+.nav-logo { display: flex; align-items: center; gap: 12px; }
+.nav-logo-icon { width: 42px; height: 42px; background: var(--teal); border-radius: 10px; display: flex; align-items: center; justify-content: center; }
+.nav-logo-icon svg { width: 24px; height: 24px; fill: #fff; }
+.nav-logo-text { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; color: #fff; line-height: 1.1; }
+.nav-logo-text span { font-size: 11px; font-weight: 400; display: block; color: rgba(255,255,255,.65); letter-spacing: .5px; font-family: 'Inter', sans-serif; }
+.nav-links { display: flex; align-items: center; gap: 28px; }
+.nav-links a { font-size: 16px; font-weight: 600; color: #fff; transition: color .2s; letter-spacing: .3px; text-shadow: 0 1px 10px rgba(0,0,0,.5); }
+.nav-links a:hover { color: var(--aqua); }
+.nav-links .btn { padding: 10px 22px; font-size: 15px; }
+.hamburger { display: none; flex-direction: column; gap: 5px; background: none; padding: 4px; }
+.hamburger span { display: block; width: 24px; height: 2px; background: #fff; border-radius: 2px; }
+.mobile-menu { display: none; position: fixed; inset: 0; background: var(--deep); z-index: 999; flex-direction: column; align-items: center; justify-content: center; gap: 32px; }
+.mobile-menu.open { display: flex; }
+.mobile-menu a { font-size: 22px; font-weight: 600; color: #fff; }
+.mobile-menu .close-btn { position: absolute; top: 24px; right: 24px; background: none; color: #fff; font-size: 32px; line-height: 1; }
+
+/* ── HERO ──────────────────────────────────────────────────────── */
+#hero {
+  min-height: 100vh; position: relative; display: flex; align-items: center; padding-top: 80px; padding-bottom: 80px;
+  background: #062a47;
+  overflow: hidden;
+}
+.hero-video {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: center;
+  z-index: 0;
+  filter: contrast(1.12) saturate(1.25) brightness(1.05);
+  transform: translateZ(0);
+  will-change: transform;
+  image-rendering: high-quality;
+}
+.hero-overlay {
+  position: absolute; inset: 0; z-index: 1;
+  background: linear-gradient(135deg,
+    rgba(6,42,71,.65) 0%,
+    rgba(10,77,118,.52) 40%,
+    rgba(13,122,138,.40) 70%,
+    rgba(13,148,136,.35) 100%);
+}
+.hero-orb { position: absolute; border-radius: 50%; filter: blur(80px); }
+.orb1 { width: 600px; height: 600px; background: rgba(6,182,212,.15); top: -200px; right: -100px; }
+.orb2 { width: 400px; height: 400px; background: rgba(13,148,136,.2); bottom: -100px; left: -50px; }
+.orb3 { width: 300px; height: 300px; background: rgba(245,158,11,.08); top: 30%; right: 20%; }
+.hero-content { position: relative; z-index: 3; max-width: 800px; }
+.hero-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,.1); backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,.2); color: rgba(255,255,255,.9); font-size: 12px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; padding: 8px 16px; border-radius: 40px; margin-bottom: 28px; }
+.hero-badge span { width: 6px; height: 6px; background: var(--aqua); border-radius: 50%; animation: pulse 2s infinite; }
+.hero-title { font-family: 'Playfair Display', serif; font-size: clamp(32px, 4.5vw, 60px); font-weight: 700; color: #fff; line-height: 1.1; margin-bottom: 20px; letter-spacing: -1px; }
+.hero-title em { font-style: italic; color: var(--aqua); }
+.hero-sub { font-size: 19px; color: rgba(255,255,255,.8); line-height: 1.75; margin-bottom: 36px; max-width: 620px; font-weight: 500; }
+.hero-cta { display: flex; gap: 16px; flex-wrap: wrap; }
+.hero-top-shade {
+  position: absolute; top: 0; left: 0; right: 0; height: 260px;
+  background: linear-gradient(to bottom,
+    rgba(4,28,52,0.88) 0%,
+    rgba(6,42,71,0.60) 40%,
+    rgba(6,42,71,0.25) 70%,
+    transparent 100%);
+  z-index: 2; pointer-events: none;
+}
+.hero-particles { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.particle { position: absolute; width: 4px; height: 4px; background: rgba(255,255,255,.3); border-radius: 50%; animation: float linear infinite; }
+
+/* ── STATS ─────────────────────────────────────────────────────── */
+#stats { background: var(--deep); padding: 48px 0; }
+.stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; }
+.stat-item { padding: 32px 24px; text-align: center; position: relative; border-right: 1px solid rgba(255,255,255,.07); }
+.stat-item:last-child { border-right: none; }
+.stat-item::before { content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 40px; height: 3px; background: linear-gradient(90deg, var(--teal), var(--aqua)); border-radius: 0 0 4px 4px; }
+.stat-num { font-family: 'Playfair Display', serif; font-size: 44px; font-weight: 700; color: #fff; line-height: 1; margin-bottom: 6px; }
+.stat-label { font-size: 11px; color: rgba(255,255,255,.45); letter-spacing: 2px; text-transform: uppercase; font-weight: 600; }
+
+/* ── ABOUT ─────────────────────────────────────────────────────── */
+#about { background: var(--light); }
+.about-img-main { border-radius: 20px; overflow: hidden; height: 420px; background: linear-gradient(135deg, var(--ocean), var(--teal)); display: flex; align-items: center; justify-content: center; font-size: 120px; position: relative; }
+.about-img-badge { position: absolute; bottom: -24px; right: -24px; background: #fff; border-radius: 16px; padding: 24px 28px; box-shadow: var(--shadow-lg); text-align: center; }
+.about-img-badge .num { font-family: 'Playfair Display', serif; font-size: 36px; font-weight: 700; color: var(--teal); line-height: 1; }
+.about-img-badge .txt { font-size: 12px; color: var(--muted); font-weight: 500; margin-top: 4px; }
+.about-img-wrap { position: relative; padding-bottom: 24px; }
+.about-values { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 32px; }
+.about-value { display: flex; align-items: flex-start; gap: 14px; padding: 18px; background: #fff; border-radius: 12px; border: 1px solid #e8eef4; transition: all .25s; }
+.about-value:hover { border-color: rgba(13,148,136,.3); box-shadow: 0 4px 20px rgba(13,148,136,.08); transform: translateY(-2px); }
+.about-value-icon { width: 40px; height: 40px; border-radius: 8px; background: rgba(13,148,136,.1); display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 20px; }
+.about-value h4 { font-size: 16px; font-weight: 700; color: var(--deep); margin-bottom: 4px; }
+.about-value p { font-size: 14px; font-weight: 500; color: var(--muted); line-height: 1.6; }
+
+/* ── MISSION ───────────────────────────────────────────────────── */
+#mission { background: linear-gradient(135deg, var(--deep) 0%, var(--ocean) 100%); position: relative; overflow: hidden; }
+.mission-pillars { display: grid; grid-template-columns: repeat(6, 1fr); gap: 18px; margin-top: 44px; }
+.pillar { grid-column: span 2; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); border-top: 3px solid rgba(34,211,238,.4); border-radius: 14px; padding: 28px 22px; text-align: center; transition: all .35s; backdrop-filter: blur(8px); }
+.pillar:hover { background: rgba(255,255,255,.11); border-top-color: var(--aqua); transform: translateY(-5px); box-shadow: 0 16px 40px rgba(0,0,0,.3); }
+.pillar-icon { width: 56px; height: 56px; margin: 0 auto 16px; background: linear-gradient(135deg, rgba(13,148,136,.35), rgba(6,182,212,.25)); border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 22px; color: var(--aqua); }
+.pillar h3 { font-size: 16px; font-weight: 700; color: #fff; margin-bottom: 8px; letter-spacing: .2px; }
+.pillar p { font-size: 13px; color: rgba(255,255,255,.68); line-height: 1.65; }
+
+/* ── PROGRAMS ──────────────────────────────────────────────────── */
+#programs { background: #fff; }
+.program-card { border-radius: 20px; overflow: hidden; background: #fff; border: 1px solid #e8eef4; transition: all .35s; }
+.program-card:hover { transform: translateY(-8px); box-shadow: 0 24px 64px rgba(6,42,71,.14); border-color: transparent; }
+.program-img { height: 220px; display: flex; align-items: center; justify-content: center; font-size: 52px; }
+.p1 { background: linear-gradient(135deg, #0a3d62, #0d7a8a); }
+.p2 { background: linear-gradient(135deg, #064e3b, #0d9488); }
+.p3 { background: linear-gradient(135deg, #1e1b4b, #3730a3); }
+.p4 { background: linear-gradient(135deg, #451a03, #b45309); }
+.p5 { background: linear-gradient(135deg, #0c4a6e, #0284c7); }
+.p6 { background: linear-gradient(135deg, #14532d, #16a34a); }
+.program-body { padding: 24px; }
+.program-tag { font-size: 12px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--teal); margin-bottom: 10px; }
+.program-card h3 { font-size: 20px; font-weight: 700; color: var(--deep); margin-bottom: 10px; line-height: 1.3; }
+.program-card p { font-size: 15px; font-weight: 500; color: var(--muted); line-height: 1.7; margin-bottom: 18px; }
+.program-link { font-size: 14px; font-weight: 700; color: var(--teal); display: inline-flex; align-items: center; gap: 4px; border-bottom: 1.5px solid transparent; transition: border-color .2s, color .2s; }
+.program-link:hover { border-color: var(--teal); color: var(--ocean); }
+
+/* ── IMPACT ────────────────────────────────────────────────────── */
+#impact { background: var(--light); }
+.impact-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.impact-card { background: #fff; border-radius: 16px; padding: 24px; border: 1px solid #e8eef4; display: flex; gap: 16px; align-items: flex-start; transition: all .35s; }
+.impact-card:hover { box-shadow: 0 16px 48px rgba(6,42,71,.1); transform: translateY(-4px); border-color: transparent; }
+.impact-icon { width: 56px; height: 56px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; }
+.ic1 { background: rgba(6,182,212,.12); color: var(--cyan); }
+.ic2 { background: rgba(13,148,136,.12); color: var(--teal); }
+.ic3 { background: rgba(245,158,11,.12); color: #d97706; }
+.ic4 { background: rgba(99,102,241,.12); color: #6366f1; }
+.impact-card h3 { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; color: var(--deep); line-height: 1; margin-bottom: 4px; }
+.impact-card p { font-size: 13px; font-weight: 500; color: var(--muted); line-height: 1.55; }
+
+/* ── TEAM ──────────────────────────────────────────────────────── */
+#team { background: #fff; }
+.team-card { background: #fff; border-radius: 20px; overflow: hidden; border: 1px solid #e8eef4; transition: all .35s; text-align: center; }
+.team-card:hover { transform: translateY(-8px); box-shadow: 0 24px 64px rgba(6,42,71,.13); border-color: transparent; }
+.team-photo { height: 220px; display: flex; align-items: center; justify-content: center; font-size: 72px; }
+.tp1 { background: linear-gradient(135deg, #062a47, #0a4d76); }
+.tp2 { background: linear-gradient(135deg, #064e3b, #065f46); }
+.tp3 { background: linear-gradient(135deg, #1e1b4b, #312e81); }
+.tp4 { background: linear-gradient(135deg, #451a03, #78350f); }
+.team-body { padding: 28px 24px; }
+.team-card h3 { font-size: 20px; font-weight: 700; color: var(--deep); margin-bottom: 6px; }
+.team-role { font-size: 15px; color: var(--teal); font-weight: 700; margin-bottom: 12px; }
+.team-bio { font-size: 15px; font-weight: 500; color: var(--muted); line-height: 1.7; }
+
+/* ── DONATE ────────────────────────────────────────────────────── */
+#donate { background: linear-gradient(135deg, #0d9488 0%, #0a4d76 60%, #062a47 100%); position: relative; overflow: hidden; }
+.donate-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+.donate-text .section-title { color: #fff; }
+.donate-text .section-sub { color: rgba(255,255,255,.75); }
+.donate-form { background: #fff; border-radius: 20px; padding: 40px; box-shadow: var(--shadow-lg); }
+.donate-form h3 { font-size: 22px; font-weight: 700; color: var(--deep); margin-bottom: 8px; }
+.donate-form > p { font-size: 15px; font-weight: 500; color: var(--muted); margin-bottom: 24px; }
+.amount-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
+.amount-btn { padding: 12px; border: 2px solid #e2e8f0; border-radius: 8px; background: #fff; font-size: 15px; font-weight: 700; color: var(--deep); transition: .2s; }
+.amount-btn:hover, .amount-btn.active { border-color: var(--teal); background: rgba(13,148,136,.07); color: var(--teal); }
+.form-input { width: 100%; border: 2px solid #e2e8f0; border-radius: 8px; padding: 11px 16px; font-size: 15px; font-family: inherit; margin-bottom: 0; transition: .2s; color: var(--text); background: #fff; }
+.form-input:focus { outline: none; border-color: var(--teal); }
+.form-select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3E%3Cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; background-size: 20px; padding-right: 40px; }
+.form-label { font-size: 13px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .5px; margin-bottom: 6px; display: block; }
+.btn-donate { width: 100%; padding: 16px; background: var(--teal); color: #fff; border-radius: 8px; font-size: 17px; font-weight: 700; transition: .3s; border: none; cursor: pointer; font-family: inherit; }
+.btn-donate:hover { background: #0a7a70; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(13,148,136,.4); }
+.donate-perk { display: flex; align-items: center; gap: 12px; color: rgba(255,255,255,.9); font-size: 17px; font-weight: 500; margin-bottom: 14px; }
+.donate-perk span { color: var(--aqua); font-weight: 700; }
+
+/* ── VOLUNTEER ─────────────────────────────────────────────────── */
+#volunteer { background: #fff; }
+.volunteer-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+.volunteer-img { border-radius: 20px; height: 420px; background: linear-gradient(135deg, #0a4d76, #0d9488); display: flex; align-items: center; justify-content: center; font-size: 80px; }
+.vol-perks { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 16px 0 20px; }
+.perk { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--text); font-weight: 600; }
+.perk::before { content: '✓'; width: 24px; height: 24px; background: rgba(13,148,136,.12); color: var(--teal); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; flex-shrink: 0; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.form-textarea { resize: vertical; min-height: 120px; }
+
+/* ── NEWS ──────────────────────────────────────────────────────── */
+#news { background: var(--light); }
+.news-card { background: #fff; border-radius: 20px; overflow: hidden; border: 1px solid #e8eef4; transition: all .35s; }
+.news-card:hover { transform: translateY(-6px); box-shadow: 0 24px 64px rgba(6,42,71,.13); border-color: transparent; }
+.news-img { height: 160px; display: flex; align-items: center; justify-content: center; font-size: 48px; }
+.n1 { background: linear-gradient(135deg, #0a3d62, #0d7a8a); }
+.n2 { background: linear-gradient(135deg, #064e3b, #0d9488); }
+.n3 { background: linear-gradient(135deg, #1e3a5f, #0a4d76); }
+.news-body { padding: 20px; }
+.news-meta { display: flex; align-items: center; gap: 10px; font-size: 12px; font-weight: 500; color: var(--muted); margin-bottom: 8px; }
+.news-cat { background: rgba(13,148,136,.1); color: var(--teal); padding: 3px 10px; border-radius: 20px; font-weight: 700; }
+.news-card h3 { font-size: 16px; font-weight: 700; color: var(--deep); margin-bottom: 8px; line-height: 1.35; }
+.news-card p { font-size: 13px; font-weight: 500; color: var(--muted); line-height: 1.65; }
+
+/* ── EVENTS ────────────────────────────────────────────────────── */
+#events { background: #fff; }
+.event-item { background: #fff; border-radius: 16px; padding: 26px 32px; display: flex; gap: 24px; align-items: center; border: 1px solid #e8eef4; transition: all .3s; margin-bottom: 16px; }
+.event-item:hover { box-shadow: 0 8px 32px rgba(6,42,71,.1); transform: translateX(6px); border-color: var(--teal); border-left: 4px solid var(--teal); }
+.event-date { text-align: center; min-width: 60px; }
+.event-date .day { font-family: 'Playfair Display', serif; font-size: 36px; font-weight: 700; color: var(--teal); line-height: 1; }
+.event-date .month { font-size: 13px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+.event-divider { width: 1px; height: 56px; background: #e2e8f0; }
+.event-info h3 { font-size: 18px; font-weight: 700; color: var(--deep); margin-bottom: 6px; }
+.event-info p { font-size: 15px; font-weight: 500; color: var(--muted); }
+.event-tag { margin-left: auto; font-size: 13px; font-weight: 700; color: var(--teal); background: rgba(13,148,136,.1); padding: 6px 14px; border-radius: 20px; white-space: nowrap; }
+
+/* ── GALLERY ───────────────────────────────────────────────────── */
+#gallery { background: var(--deep); padding: 80px 0; }
+.gallery-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 48px; }
+.gallery-item { border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 48px; cursor: pointer; transition: .3s; }
+.gallery-item:hover { transform: scale(1.03); opacity: .9; }
+.g1 { height: 280px; background: linear-gradient(135deg, #062a47, #0a4d76); grid-column: span 2; }
+.g2 { height: 280px; background: linear-gradient(135deg, #064e3b, #0d9488); }
+.g3 { height: 280px; background: linear-gradient(135deg, #0c4a6e, #0284c7); }
+.g4 { height: 200px; background: linear-gradient(135deg, #1e1b4b, #3730a3); }
+.g5 { height: 200px; background: linear-gradient(135deg, #0d7a8a, #06b6d4); grid-column: span 2; }
+.g6 { height: 200px; background: linear-gradient(135deg, #14532d, #16a34a); }
+
+/* ── PARTNERS ──────────────────────────────────────────────────── */
+#partners { background: #fff; padding: 80px 0; }
+.partners-row { display: flex; align-items: center; justify-content: center; gap: 24px; flex-wrap: wrap; margin-top: 40px; }
+.partner-logo { height: 52px; width: 160px; background: #f1f5f9; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 700; color: var(--muted); border: 1px solid #e2e8f0; transition: .3s; }
+.partner-logo:hover { border-color: var(--teal); color: var(--teal); background: rgba(13,148,136,.05); }
+
+/* ── CONTACT ───────────────────────────────────────────────────── */
+#contact { background: var(--light); }
+.contact-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; }
+.contact-info { display: flex; flex-direction: column; gap: 24px; margin-top: 32px; }
+.contact-item { display: flex; gap: 16px; align-items: flex-start; }
+.contact-icon { width: 48px; height: 48px; background: rgba(13,148,136,.1); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+.contact-item h4 { font-size: 16px; font-weight: 700; color: var(--deep); margin-bottom: 4px; }
+.contact-item p { font-size: 15px; font-weight: 500; color: var(--muted); line-height: 1.6; }
+.contact-form-wrap { background: #fff; border-radius: 24px; padding: 40px; box-shadow: 0 8px 40px rgba(6,42,71,.1); border: 1px solid #e8eef4; }
+.contact-form-wrap h3 { font-size: 22px; font-weight: 700; color: var(--deep); margin-bottom: 6px; }
+.contact-form-wrap > p { font-size: 15px; font-weight: 500; color: var(--muted); margin-bottom: 24px; }
+.social-links { display: flex; gap: 12px; margin-top: 24px; }
+.social-link { width: 42px; height: 42px; border-radius: 10px; background: var(--deep); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 700; transition: .3s; }
+.social-link:hover { background: var(--teal); transform: translateY(-2px); }
+.map-frame { height: 240px; background: linear-gradient(135deg, #e0f2fe, #bae6fd); border-radius: 14px; display: flex; align-items: center; justify-content: center; margin-top: 28px; font-size: 14px; color: var(--muted); border: 1px solid #e2e8f0; flex-direction: column; gap: 8px; }
+.map-frame .map-icon { font-size: 32px; }
+
+/* ── NEWSLETTER ────────────────────────────────────────────────── */
+#newsletter { background: var(--deep); padding: 80px 0; }
+.newsletter-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+.newsletter-inner h2 { font-family: 'Playfair Display', serif; font-size: 36px; font-weight: 700; color: #fff; margin-bottom: 12px; }
+.newsletter-inner p { color: rgba(255,255,255,.65); font-size: 16px; line-height: 1.7; }
+.newsletter-form { display: flex; gap: 12px; }
+.newsletter-input { flex: 1; padding: 14px 18px; border-radius: 8px; border: 2px solid rgba(255,255,255,.15); background: rgba(255,255,255,.08); color: #fff; font-size: 15px; font-family: inherit; transition: .2s; }
+.newsletter-input::placeholder { color: rgba(255,255,255,.4); }
+.newsletter-input:focus { outline: none; border-color: var(--teal); }
+
+/* ── FOOTER ────────────────────────────────────────────────────── */
+#footer { background: var(--deep); padding: 36px 0 20px; }
+.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 32px; margin-bottom: 24px; }
+.footer-brand p { font-size: 15px; font-weight: 500; color: rgba(255,255,255,.75); line-height: 1.7; margin-top: 10px; max-width: 300px; }
+.footer-col h4 { font-size: 13px; font-weight: 700; color: #fff; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 14px; }
+.footer-col ul { display: flex; flex-direction: column; gap: 9px; }
+.footer-col ul li a { font-size: 15px; font-weight: 500; color: rgba(255,255,255,.7); transition: color .2s; }
+.footer-col ul li a:hover { color: var(--aqua); }
+.footer-bottom { border-top: 1px solid rgba(255,255,255,.07); padding-top: 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+.footer-bottom p { font-size: 13px; font-weight: 500; color: rgba(255,255,255,.5); }
+.footer-social { display: flex; gap: 10px; }
+.footer-social a { width: 34px; height: 34px; border-radius: 8px; background: rgba(255,255,255,.07); display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; color: rgba(255,255,255,.5); transition: .3s; }
+.footer-social a:hover { background: var(--teal); color: #fff; }
+
+/* ── POPUP ─────────────────────────────────────────────────────── */
+.popup-overlay { position: fixed; inset: 0; background: rgba(6,42,71,.85); z-index: 2000; display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity .4s; backdrop-filter: blur(4px); }
+.popup-overlay.show { opacity: 1; pointer-events: all; }
+.popup-box { background: #fff; border-radius: 20px; padding: 32px; max-width: 420px; width: 90%; position: relative; transform: scale(.9); transition: transform .4s; text-align: center; }
+.popup-overlay.show .popup-box { transform: scale(1); }
+.popup-icon { font-size: 48px; margin-bottom: 10px; }
+.popup-box h2 { font-family: 'Playfair Display', serif; font-size: 24px; font-weight: 700; color: var(--deep); margin-bottom: 10px; }
+.popup-box p { font-size: 15px; font-weight: 500; color: var(--muted); line-height: 1.65; margin-bottom: 20px; }
+.popup-close { position: absolute; top: 16px; right: 20px; background: none; font-size: 22px; color: var(--muted); line-height: 1; }
+
+/* ── GET INVOLVED TABS ─────────────────────────────────────────── */
+.involve-tabs { display: flex; gap: 0; background: rgba(255,255,255,.08); border-radius: 10px; padding: 4px; margin-bottom: 28px; width: fit-content; }
+.involve-tab { padding: 10px 28px; border-radius: 8px; font-size: 15px; font-weight: 700; color: rgba(255,255,255,.6); background: none; border: none; cursor: pointer; transition: .2s; }
+.involve-tab.active { background: #fff; color: var(--deep); }
+.involve-panel { display: none; }
+.involve-panel.active { display: block; }
+
+/* ── BACK TO TOP ───────────────────────────────────────────────── */
+#back-top { position: fixed; bottom: 28px; right: 28px; width: 44px; height: 44px; background: var(--teal); color: #fff; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 20px; z-index: 900; opacity: 0; pointer-events: none; transition: .3s; box-shadow: 0 4px 16px rgba(13,148,136,.4); }
+#back-top.show { opacity: 1; pointer-events: all; }
+#back-top:hover { background: var(--deep); transform: translateY(-2px); }
+
+/* ── ANIMATIONS ────────────────────────────────────────────────── */
+@keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .4; } }
+@keyframes scrollDown { 0% { opacity: 0; transform: scaleY(0); transform-origin: top; } 50% { opacity: 1; transform: scaleY(1); transform-origin: top; } 100% { opacity: 0; transform: scaleY(1); transform-origin: bottom; } }
+@keyframes float { 0% { transform: translateY(100vh); opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { transform: translateY(-100px); opacity: 0; } }
+
+/* ── RESPONSIVE ────────────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .grid-4, .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .mission-pillars { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 768px) {
+  .section { padding: 64px 0; }
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  .grid-2, .donate-inner, .volunteer-inner, .contact-inner, .newsletter-inner { grid-template-columns: 1fr; gap: 40px; }
+  .grid-3 { grid-template-columns: 1fr; }
+  .impact-grid { grid-template-columns: 1fr; }
+  .gallery-grid { grid-template-columns: 1fr 1fr; }
+  .g1, .g5 { grid-column: span 2; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .newsletter-form { flex-direction: column; }
+  .form-row { grid-template-columns: 1fr; }
+  .hero-cta { flex-direction: column; }
+  .vol-perks, .about-values { grid-template-columns: 1fr; }
+  .amount-grid { grid-template-columns: repeat(2, 1fr); }
+  .about-img-badge { right: 8px; }
+}
+@media (max-width: 480px) {
+  .stats-grid, .gallery-grid { grid-template-columns: 1fr; }
+  .g1, .g5 { grid-column: span 1; }
+  .mission-pillars { grid-template-columns: 1fr; }
+}
+
+/* ── PROGRAM MODAL ─────────────────────────────────────────────── */
+
+
+#prog-modal-overlay { position:fixed;inset:0;background:rgba(6,42,71,.85);z-index:3000;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .35s;backdrop-filter:blur(6px); }
+#prog-modal-overlay.show { opacity:1;pointer-events:all; }
+#prog-modal-box { background:#fff;border-radius:24px;max-width:1000px;width:95%;position:relative;transform:scale(.92) translateY(20px);transition:transform .35s;overflow:hidden;box-shadow:0 32px 80px rgba(6,42,71,.3);max-height:92vh;overflow-y:auto; }
+#prog-modal-overlay.show #prog-modal-box { transform:scale(1) translateY(0); }
+#prog-modal-img { width:100%;height:auto;display:block; }
+#prog-modal-img-placeholder { width:100%;height:580px;display:flex;align-items:center;justify-content:center;font-size:80px; }
+#prog-modal-body { padding:32px; }
+#prog-modal-tag { font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--teal);margin-bottom:10px; }
+#prog-modal-title { font-family:'Playfair Display',serif;font-size:26px;font-weight:700;color:var(--deep);margin-bottom:14px;line-height:1.25; }
+#prog-modal-text { font-size:15px;font-weight:500;color:var(--muted);line-height:1.8; }
+#prog-modal-close { position:absolute;top:16px;right:18px;background:rgba(255,255,255,.9);border:none;width:36px;height:36px;border-radius:50%;font-size:18px;color:var(--deep);cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.2);transition:.2s; }
+#prog-modal-close:hover { background:#fff;transform:scale(1.1); }
+
+
+
+/* ── SPONSORS ──────────────────────────────────────────────────── */
+.sponsors-strip { background:#f0f9ff; padding:40px 0; border-top:1px solid rgba(6,42,71,.08); }
+.sponsors-label { text-align:center; font-size:11px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:var(--muted); margin-bottom:28px; }
+.sponsors-row { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:40px; }
+.sponsor-logo { height:100px; width:auto; max-width:200px; object-fit:contain; filter:grayscale(1) opacity(.6); transition:filter .3s,transform .3s; }
+.sponsor-logo:hover { filter:grayscale(0) opacity(1); transform:scale(1.06); }
+.sponsors-dark { padding:40px 0 0; border-top:1px solid rgba(255,255,255,.1); margin-top:40px; }
+.sponsors-dark .sponsors-label { color:rgba(255,255,255,.5); }
+.sponsors-dark .sponsors-row { gap:24px; }
+.sponsor-card { background:rgba(255,255,255,.92); border-radius:12px; padding:14px 24px; display:flex; align-items:center; justify-content:center; transition:background .3s,transform .3s; }
+.sponsor-card:hover { background:#fff; transform:scale(1.05); }
+.sponsors-dark .sponsor-card .sponsor-logo { filter:none; opacity:1; }
+
+/* ── GALLERY ───────────────────────────────────────────────────── */
+.gallery-filters { display:flex; align-items:center; justify-content:center; gap:12px; flex-wrap:wrap; margin-bottom:48px; }
+.gf-btn { padding:10px 26px; border-radius:40px; font-size:13px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; border:2px solid rgba(6,42,71,.25); color:rgba(6,42,71,.65); background:transparent; cursor:pointer; transition:all .25s; }
+.gf-btn:hover { border-color:var(--teal); color:var(--teal); }
+.gf-btn.active { background:var(--teal); border-color:var(--teal); color:#fff; }
+.gallery-grid { columns:3; column-gap:16px; }
+@media(max-width:900px){ .gallery-grid { columns:2; } }
+@media(max-width:540px){ .gallery-grid { columns:1; } }
+.gallery-item { break-inside:avoid; margin-bottom:16px; border-radius:14px; overflow:hidden; position:relative; cursor:pointer; }
+.gallery-item img { width:100%; display:block; transition:transform .45s ease; }
+.gallery-item:hover img { transform:scale(1.05); }
+.gallery-item-overlay { position:absolute; inset:0; background:linear-gradient(to top,rgba(4,20,40,.85) 0%,transparent 55%); opacity:0; transition:opacity .3s; display:flex; align-items:flex-end; padding:20px; }
+.gallery-item:hover .gallery-item-overlay { opacity:1; }
+.gallery-item-overlay span { font-size:13px; font-weight:600; color:#fff; letter-spacing:.5px; }
+/* Lightbox */
+#gallery-lb { display:none; position:fixed; inset:0; background:rgba(4,20,40,.96); z-index:3000; align-items:center; justify-content:center; padding:24px; }
+#gallery-lb.open { display:flex; }
+#gallery-lb img { max-width:90vw; max-height:88vh; border-radius:12px; box-shadow:0 32px 80px rgba(0,0,0,.6); object-fit:contain; }
+#gallery-lb video { max-width:90vw; max-height:88vh; border-radius:12px; box-shadow:0 32px 80px rgba(0,0,0,.6); outline:none; }
+.gallery-item-video { background:linear-gradient(135deg,#041428,#062a47); display:flex; align-items:center; justify-content:center; min-height:200px; }
+.gallery-item-video .play-icon { width:64px; height:64px; border-radius:50%; background:rgba(34,211,238,.2); border:2px solid var(--aqua); display:flex; align-items:center; justify-content:center; color:var(--aqua); font-size:24px; transition:.3s; }
+.gallery-item:hover .play-icon { background:var(--aqua); color:#041428; transform:scale(1.1); }
+#gallery-lb-close { position:absolute; top:20px; right:24px; background:none; border:none; color:#fff; font-size:36px; cursor:pointer; line-height:1; opacity:.8; transition:opacity .2s; }
+#gallery-lb-close:hover { opacity:1; }
+#gallery-lb-caption { position:absolute; bottom:28px; left:50%; transform:translateX(-50%); font-size:14px; font-weight:500; color:rgba(255,255,255,.7); letter-spacing:.5px; white-space:nowrap; }
+
+/* Page switch animation */
+.page-section.active { animation: pageFadeIn .45s ease; }
+@keyframes pageFadeIn { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:translateY(0); } }
+
+/* Active nav link */
+.nav-links a.nav-active { color: var(--aqua) !important; }
+
+/* Section top clearance for fixed navbar */
+.section-page-top { padding-top: 96px; }
+
+.page-section { display: none !important; }
+.page-section.active { display: block !important; }
+#hero.page-section.active { display: flex !important; }
+
+</style>
+</head>
+<body>
+
+<!-- POPUP -->
+<div class="popup-overlay" id="popup">
+  <div class="popup-box">
+    <button class="popup-close" onclick="closePopup()">✕</button>
+    <img src="Image/Ates bold.png" alt="AQUALIFE Logo" style="height:130px;width:auto;object-fit:contain;margin:0 auto 12px;display:block;mix-blend-mode:multiply;">
+    <h2>Help Protect Our Waters</h2>
+    <p>Join AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE in safeguarding Africa's aquatic ecosystems. Your support, however large or small, makes a real, lasting difference.</p>
+    <a href="#donate" onclick="closePopup()" class="btn btn-primary" style="width:100%;justify-content:center;margin-bottom:8px;">Make a Donation</a>
+    <a href="#volunteer" onclick="closePopup()" class="btn" style="width:100%;justify-content:center;background:#f1f5f9;color:#062a47;">Become a Volunteer</a>
+  </div>
+</div>
+
+
+<!-- PROGRAM MODAL -->
+<div id="prog-modal-overlay" onclick="if(event.target===this)closeProgModal()">
+  <div id="prog-modal-box">
+    <button id="prog-modal-close" onclick="closeProgModal()">✕</button>
+    <div id="prog-modal-img-wrap"></div>
+    <div id="prog-modal-body">
+      <div id="prog-modal-tag"></div>
+      <h2 id="prog-modal-title"></h2>
+      <p id="prog-modal-text"></p>
+    </div>
+  </div>
+</div>
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="close-btn" onclick="closeMobile()">✕</button>
+  <a href="javascript:void(0)" onclick="showPage('home');closeMobile()">Home</a>
+  <a href="javascript:void(0)" onclick="showPage('about');closeMobile()">About</a>
+  <a href="javascript:void(0)" onclick="showPage('programs');closeMobile()">Programs</a>
+  <a href="javascript:void(0)" onclick="showPage('team');closeMobile()">Team</a>
+  <a href="javascript:void(0)" onclick="showPage('news');closeMobile()">News & Events</a>
+  <a href="javascript:void(0)" onclick="showPage('gallery');closeMobile()">Gallery</a>
+  <a href="javascript:void(0)" onclick="showPage('contact');closeMobile()">Contact</a>
+  <a href="javascript:void(0)" onclick="showPage('involve');closeMobile()" class="btn btn-primary">Get Involved</a>
+</div>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo" style="margin-left:-120px;flex-shrink:0;">
+        <img src="Image/reworked logo.png" alt="AQUALIFE Logo" style="height:130px;width:auto;object-fit:contain;mix-blend-mode:screen;filter:brightness(0.75) contrast(1.4);">
+      </a>
+      <div class="nav-links" style="margin-left:auto;">
+        <a href="javascript:void(0)" onclick="showPage('home')">Home</a>
+        <a href="javascript:void(0)" onclick="showPage('about')">About</a>
+        <a href="javascript:void(0)" onclick="showPage('programs')">Programs</a>
+        <a href="javascript:void(0)" onclick="showPage('team')">Team</a>
+        <a href="javascript:void(0)" onclick="showPage('news')">News & Events</a>
+        <a href="javascript:void(0)" onclick="showPage('gallery')">Gallery</a>
+        <a href="javascript:void(0)" onclick="showPage('contact')">Contact</a>
+        <a href="javascript:void(0)" onclick="showPage('involve')" class="btn btn-primary">Get Involved</a>
+      </div>
+      <button class="hamburger" onclick="openMobile()"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero" class="page-section active">
+  <video class="hero-video" autoplay muted loop playsinline>
+    <source src="NEW VIDEO.mp4" type="video/mp4">
+  </video>
+  <div class="hero-overlay"></div>
+  <div class="hero-top-shade"></div>
+  <div class="hero-orb orb1"></div>
+  <div class="hero-orb orb2"></div>
+  <div class="hero-orb orb3"></div>
+  <div class="hero-particles" id="particles"></div>
+  <div class="container">
+    <div class="hero-content">
+      <h1 class="hero-title">Protecting <em>Aquatic Life</em><br>for Future Generations</h1>
+      <p class="hero-sub">Africa's Ocean, rivers, lakes, and wetlands are home to extraordinary life. They are under pressure. We exist to protect them, together.</p>
+      <div class="hero-cta">
+        <a href="javascript:void(0)" onclick="showPage('involve')" class="btn btn-primary">Support Our Mission</a>
+      </div>
+    </div>
+  </div>
+  <svg style="position:absolute;bottom:0;left:0;right:0;width:100%" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 80" preserveAspectRatio="none">
+    <path fill="#062a47" d="M0,40 C360,80 720,0 1080,40 C1260,60 1380,50 1440,40 L1440,80 L0,80 Z"/>
+  </svg>
+</section>
+
+<!-- STATS -->
+<section id="stats" class="page-section active">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-item fade-up"><div class="stat-num" data-count="5">0</div><div class="stat-label">Strategic Goals</div></div>
+      <div class="stat-item fade-up"><div class="stat-num" data-count="6">0</div><div class="stat-label">Active Programs</div></div>
+      <div class="stat-item fade-up"><div class="stat-num" data-count="2026">0</div><div class="stat-label">Year Founded</div></div>
+    </div>
+  </div>
+  <div class="sponsors-strip">
+    <div class="container">
+      <p class="sponsors-label">Our Partners &amp; Sponsors</p>
+      <div class="sponsors-row">
+        <img src="Image/s1.jpg" alt="Sponsor" class="sponsor-logo">
+        <img src="Image/s2.jpg" alt="Sponsor" class="sponsor-logo">
+        <img src="Image/s3.jpg" alt="Sponsor" class="sponsor-logo">
+        <img src="Image/s4.jpg" alt="Sponsor" class="sponsor-logo">
+        <img src="Image/s5.jpg" alt="Sponsor" class="sponsor-logo">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="section page-section" style="padding:96px 0 72px;">
+  <div class="container">
+    <div class="grid-2">
+      <div class="about-img-wrap fade-up">
+        <div class="about-img-main" style="font-size:0;">
+          <img src="Image/AQUA 2.png" alt="AQUALIFE" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;">
+        </div>
+      </div>
+      <div class="fade-up">
+        <div class="label-tag">About Us</div>
+        <h2 class="section-title">Born from a Love for Nigeria's Waters</h2>
+        <p class="section-sub" style="font-size:15px;font-weight:500;color:var(--text);">We started with a dedication to protecting aquatic ecosystems and biodiversity: Nigeria's ocean, rivers, lakes, and wetlands deserve better. AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE (ATES) is a non-profit, non-political organisation founded in 2026 to act on that belief through science, community partnership, and honest advocacy across Nigeria and West Africa.</p>
+        <div style="background:linear-gradient(135deg,rgba(13,148,136,.08),rgba(6,182,212,.06));border-left:3px solid var(--teal);border-radius:8px;padding:14px 18px;margin:14px 0;">
+          <p style="font-size:12px;font-weight:700;color:var(--teal);letter-spacing:.5px;text-transform:uppercase;margin-bottom:4px">Our Vision</p>
+          <p style="font-size:14px;font-weight:600;color:var(--deep);line-height:1.65;font-style:italic">"To become a leading environmental conservation organisation advancing sustainable aquatic ecosystems, biodiversity protection, and climate resilience in Nigeria and West Africa."</p>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px 32px;margin-top:22px;">
+          <div style="display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:var(--deep);"><span style="width:7px;height:7px;border-radius:50%;background:var(--teal);flex-shrink:0;display:block;"></span>Environmental Stewardship</div>
+          <div style="display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:var(--deep);"><span style="width:7px;height:7px;border-radius:50%;background:var(--teal);flex-shrink:0;display:block;"></span>Scientific Integrity</div>
+          <div style="display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:var(--deep);"><span style="width:7px;height:7px;border-radius:50%;background:var(--teal);flex-shrink:0;display:block;"></span>Community Participation</div>
+          <div style="display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:var(--deep);"><span style="width:7px;height:7px;border-radius:50%;background:var(--teal);flex-shrink:0;display:block;"></span>Accountability &amp; Transparency</div>
+          <div style="display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:var(--deep);"><span style="width:7px;height:7px;border-radius:50%;background:var(--teal);flex-shrink:0;display:block;"></span>Sustainability</div>
+          <div style="display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:var(--deep);"><span style="width:7px;height:7px;border-radius:50%;background:var(--teal);flex-shrink:0;display:block;"></span>Equity &amp; Inclusion</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MISSION -->
+<section id="mission" class="section page-section" style="position:relative;overflow:hidden;padding:72px 0;">
+  <video autoplay muted loop playsinline style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;filter:brightness(0.35) saturate(1.2);transform:translateZ(0);">
+    <source src="Image/BLEND 1.mp4" type="video/mp4">
+  </video>
+  <div style="position:absolute;inset:0;z-index:1;background:linear-gradient(135deg,rgba(4,20,40,.82) 0%,rgba(6,42,71,.72) 50%,rgba(8,60,80,.68) 100%);"></div>
+  <div class="container" style="position:relative;z-index:2;">
+    <div class="text-center fade-up">
+      <div class="label-tag" style="color:var(--aqua);background:rgba(34,211,238,.12)">Our Mission</div>
+      <h2 class="section-title" style="color:#fff;max-width:700px;margin:0 auto 12px">To Protect, Restore, and Sustain Aquatic Ecosystems in Nigeria and West Africa</h2>
+      <p class="section-sub" style="color:rgba(255,255,255,.65);font-size:16px;">Our work is guided by five commitments to wildlife, to people, to knowledge, to advocacy, and to lasting institutional impact.</p>
+    </div>
+    <div class="mission-pillars">
+      <div class="pillar fade-up"><div class="pillar-icon"><i class="fa-solid fa-water"></i></div><h3>Biodiversity Conservation</h3><p>We get into the field to survey, restore, and protect the aquatic habitats that countless species and communities depend on to survive.</p></div>
+      <div class="pillar fade-up"><div class="pillar-icon"><i class="fa-solid fa-flask"></i></div><h3>Research & Monitoring</h3><p>Good decisions need good data. We monitor Nigeria's water bodies, train citizen scientists, and publish findings that inform real policy change.</p></div>
+      <div class="pillar fade-up"><div class="pillar-icon"><i class="fa-solid fa-people-group"></i></div><h3>Community & Education</h3><p>We go into schools and fishing communities to build lasting environmental awareness. Conservation only works when local people lead it.</p></div>
+      <div class="pillar fade-up" style="grid-column:2/span 2;"><div class="pillar-icon"><i class="fa-solid fa-handshake"></i></div><h3>Partnerships & Policy</h3><p>We work with government, universities, and civil society to ensure that the right laws exist and are actually enforced where it matters most.</p></div>
+      <div class="pillar fade-up" style="grid-column:4/span 2;"><div class="pillar-icon"><i class="fa-solid fa-building-columns"></i></div><h3>Institutional Capacity</h3><p>We are building an organisation designed to last with sound governance, transparent finances, and a team that grows alongside the mission.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAMS -->
+<section id="programs" class="section page-section" style="padding:96px 0 72px;">
+  <div class="container">
+    <div class="text-center fade-up" style="margin-bottom:56px">
+      <div class="label-tag">Our Programs</div>
+      <h2 class="section-title">Conservation in Action</h2>
+      <p class="section-sub">Six programmes. One purpose: to protect Nigeria's water worlds through science, community partnership, and action in the field.</p>
+    </div>
+    <div class="grid-3">
+      <div class="program-card fade-up"><div class="program-img p1" style="padding:0;overflow:hidden;"><img src="Image/Bio D.png" alt="Aquatic Species Mapping" style="width:100%;height:100%;object-fit:fill;display:block;"></div><div class="program-body"><div class="program-tag">Biodiversity</div><h3>Aquatic Species Mapping</h3><p>Protecting aquatic biodiversity begins with knowing what species exist and where they occur. We map fish diversity across rivers, reservoirs, lagoons, and coastal waters using field surveys, DNA barcoding, and ecological assessments.</p><a href="javascript:void(0)" class="program-link" onclick="openProgModal('Biodiversity','Aquatic Species Mapping','Image/Bio D.png','','#0a3d62','Protecting aquatic biodiversity begins with knowing what species exist and where they occur. In Nigeria, the team has mapped fish diversity across rivers, reservoirs, lagoons, and coastal waters using field surveys, DNA barcoding, and ecological assessments. The work has revealed cryptic fish diversity, updated species inventories, and identified threatened freshwater and marine species, providing critical baseline data for conservation planning, sustainable fisheries management, and the long-term protection of Nigeria\'s aquatic ecosystems.')">Learn more</a></div></div>
+      <div class="program-card fade-up"><div class="program-img p2" style="padding:0;overflow:hidden;position:relative;"><img src="Image/restore.png" alt="Watershed Restoration" style="width:100%;height:100%;object-fit:fill;display:block;"><div style="position:absolute;inset:0;background:linear-gradient(135deg,rgba(6,42,71,.45) 0%,rgba(13,148,136,.3) 60%,rgba(34,211,238,.15) 100%);mix-blend-mode:multiply;"></div></div><div class="program-body"><div class="program-tag">Restoration</div><h3>Watershed Restoration</h3><p>We strive to ensure coastal waters, rivers, and wetland resources are restored through local participation, reducing and reversing anthropogenic impacts that are pushing aquatic life to the edge.</p><a href="javascript:void(0)" class="program-link" onclick="openProgModal('Restoration','Watershed Restoration','Image/restore.png','','#064e3b','We restore damaged rivers, wetlands, and aquatic habitats through native species planting, erosion control, and targeted pollution reduction. Degraded riverbanks lose their ability to filter water, support biodiversity, and protect communities from flooding. Our restoration work reverses this damage and gives aquatic ecosystems the chance to recover.')">Learn more</a></div></div>
+      <div class="program-card fade-up"><div class="program-img p3" style="padding:0;overflow:hidden;position:relative;"><img src="Image/edu.png" alt="Schools for Blue Earth" style="width:100%;height:100%;object-fit:fill;display:block;"><div style="position:absolute;inset:0;background:linear-gradient(135deg,rgba(6,42,71,.45) 0%,rgba(13,148,136,.3) 60%,rgba(34,211,238,.15) 100%);mix-blend-mode:multiply;"></div></div><div class="program-body"><div class="program-tag">Education</div><h3>Schools for Blue Earth</h3><p>We bring conservation into classrooms helping young people see rivers not as a resource to exploit, but a world to protect.</p><a href="javascript:void(0)" class="program-link" onclick="openProgModal('Education','Schools for Blue Earth','Image/edu.png','','#1e1b4b','We bring conservation directly into secondary school classrooms across Kwara State. Through the Schools for Blue Earth programme, students learn about aquatic ecology, the value of Nigeria\'s waterways, and their own role as future stewards of the environment. We believe that lasting conservation begins with the next generation.')">Learn more</a></div></div>
+      <div class="program-card fade-up"><div class="program-img p4" style="padding:0;overflow:hidden;position:relative;"><img src="Image/climate.png" alt="Climate &amp; Water Quality" style="width:100%;height:100%;object-fit:fill;display:block;"><div style="position:absolute;inset:0;background:linear-gradient(135deg,rgba(6,42,71,.45) 0%,rgba(13,148,136,.3) 60%,rgba(34,211,238,.15) 100%);mix-blend-mode:multiply;"></div></div><div class="program-body"><div class="program-tag">Climate</div><h3>Climate & Water Quality</h3><p>We track how rising temperatures and shifting rainfall are changing Nigeria's waterways and push for the policy responses needed to keep pace.</p><a href="javascript:void(0)" class="program-link" onclick="openProgModal('Climate','Climate &amp; Water Quality','Image/climate.png','fa-solid fa-temperature-arrow-up','#451a03','Rising temperatures, shifting rainfall patterns, and increased pollution are altering Nigeria\'s waterways in ways that threaten both biodiversity and human livelihoods. We monitor water temperature, acidity, and flow patterns across key sites, and use our findings to advocate for the policy responses needed to protect aquatic life in a changing climate.')">Learn more</a></div></div>
+      <div class="program-card fade-up"><div class="program-img p5" style="padding:0;overflow:hidden;position:relative;"><img src="Image/fishing.png" alt="Fishing Community Alliance" style="width:100%;height:100%;object-fit:fill;display:block;"><div style="position:absolute;inset:0;background:linear-gradient(135deg,rgba(6,42,71,.45) 0%,rgba(13,148,136,.3) 60%,rgba(34,211,238,.15) 100%);mix-blend-mode:multiply;"></div></div><div class="program-body"><div class="program-tag">Community</div><h3>Fishing Community Alliance</h3><p>We sit with fishing communities on the riverside, sharing practices that keep fish stocks healthy and livelihoods secure for this generation and the next.</p><a href="javascript:void(0)" class="program-link" onclick="openProgModal('Community','Fishing Community Alliance','Image/fishing.png','fa-solid fa-people-group','#0c4a6e','Artisanal fishing communities are on the frontlines of aquatic ecosystem change. We work alongside these communities to share sustainable fishing practices, explore livelihood alternatives, and build local capacity for conservation. When fishing communities thrive alongside healthy fish stocks, conservation becomes something people choose, not something imposed on them.')">Learn more</a></div></div>
+      <div class="program-card fade-up"><div class="program-img p6"><i class="fa-solid fa-scale-balanced" style="font-size:52px;color:rgba(255,255,255,.85);"></i></div><div class="program-body"><div class="program-tag">Policy</div><h3>Blue Policy Advocacy</h3><p>Protecting nature in the field is only half the work. We engage legislators and regulators to build stronger legal shields for Nigeria's waterways.</p><a href="javascript:void(0)" class="program-link" onclick="openProgModal('Policy','Blue Policy Advocacy','','fa-solid fa-scale-balanced','#14532d','Field conservation alone cannot protect Nigeria\'s waterways without strong laws and their enforcement. We engage legislators, regulators, and government agencies to strengthen legal frameworks for rivers, lakes, and coastal ecosystems. Our policy briefs are grounded in field evidence, making the case for protective action at every level of government.')">Learn more</a></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="team" class="section page-section" style="background:var(--light);padding:96px 0 72px;">
+  <div class="container">
+    <div class="text-center fade-up" style="margin-bottom:56px">
+      <div class="label-tag">Our Team</div>
+      <h2 class="section-title">Meet Our Team</h2>
+      <p class="section-sub">Five people. One shared commitment. We are conservationists, researchers, educators, and communicators united by a deep care for Nigeria's waters.</p>
+    </div>
+    <div id="team-row" style="display:flex;gap:24px;overflow-x:auto;padding-bottom:12px;scrollbar-width:none;-ms-overflow-style:none;" onmouseenter="teamPause=true" onmouseleave="teamPause=false">
+      <div class="team-card fade-up" style="flex:0 0 260px;"><div class="team-photo tp1" style="padding:0;overflow:hidden;height:auto;aspect-ratio:1086/1448;"><img src="Image/Yinka.png" alt="Dr. Segun Olayinka Oladipo" style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block;"></div><div class="team-body"><h3>Dr. Segun Olayinka Oladipo</h3><div class="team-role">Chairman &amp; Co-Founder</div><p class="team-bio">Dr. Oladipo brings decades of experience in environmental sustainability and community development. He provides the strategic leadership and institutional direction that keeps AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE on course.</p></div></div>
+      <div class="team-card fade-up" style="flex:0 0 260px;"><div class="team-photo tp2" style="padding:0;overflow:hidden;height:auto;aspect-ratio:1086/1448;"><img src="Image/adelakun.png" alt="Dr. Kehinde Moruf Adelakun" style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block;"></div><div class="team-body"><h3>Dr. Kehinde Moruf Adelakun</h3><div class="team-role">Secretary, Co-Founder &amp; Research Lead</div><p class="team-bio">An ecologist at heart, Dr. Adelakun leads our research programmes ensuring every conservation action we take is grounded in rigorous scientific evidence.</p></div></div>
+      <div class="team-card fade-up" style="flex:0 0 260px;"><div class="team-photo tp3" style="padding:0;overflow:hidden;height:auto;aspect-ratio:1086/1448;"><img src="Image/Roselin.png" alt="Roseline Adeshike Oladipo" style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block;"></div><div class="team-body"><h3>Roseline Adeshike Oladipo</h3><div class="team-role">Programme &amp; Education Director</div><p class="team-bio">Roseline combines conservation expertise with a gift for science communication. She designs and delivers all of AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE's education and community outreach work.</p></div></div>
+      <div class="team-card fade-up" style="flex:0 0 260px;"><div class="team-photo tp4" style="padding:0;overflow:hidden;height:auto;aspect-ratio:1086/1448;"><img src="Image/olatunde main.png" alt="Olatunde Omotoso" style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block;"></div><div class="team-body"><h3>Olatunde Omotoso, PhD</h3><div class="team-role">Research Associate</div><p class="team-bio">Ecologist dedicated to wildlife conservation and biodiversity. Experienced in both field and laboratory research, and committed to advancing conservation education and public awareness.</p></div></div>
+      <div class="team-card fade-up" style="flex:0 0 260px;"><div class="team-photo" style="padding:0;overflow:hidden;height:auto;aspect-ratio:1086/1448;background:linear-gradient(135deg,#1e1b4b,#312e81);"><img src="Image/Irene.png" alt="Irene Oluwafunmilayo Aderinto" style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block;"></div><div class="team-body"><h3>Irene Oluwafunmilayo Aderinto</h3><div class="team-role">Communications Officer</div><p class="team-bio">Irene tells AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE's story to the world managing media, social platforms, and public campaigns so that conservation feels relevant and real to everyone.</p></div></div>
+      <div class="team-card fade-up" style="flex:0 0 260px;"><div class="team-photo" style="padding:0;overflow:hidden;height:auto;aspect-ratio:1086/1448;background:linear-gradient(135deg,#064e3b,#0d9488);"><img src="Image/Faith Adeshola.png" alt="Faith Success Adeshola" style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block;"></div><div class="team-body"><h3>Faith Success Adeshola</h3><div class="team-role">Community Engagement Officer</div><p class="team-bio">Faith Success Adeshola is a Research Technician and Community Engagement Officer who advances conservation through community partnerships while supporting biodiversity research, environmental sampling, ecological monitoring, and data collection for aquatic ecosystem management.</p></div></div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- NEWS & EVENTS -->
+<section id="news-events" class="page-section" style="background:var(--deep);padding:88px 0;position:relative;overflow:hidden;">
+  <video autoplay muted loop playsinline style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;filter:brightness(0.38) saturate(1.3);transform:translateZ(0);">
+    <source src="Image/blend 4.mp4" type="video/mp4">
+  </video>
+  <div style="position:absolute;inset:0;z-index:1;background:linear-gradient(160deg,rgba(4,18,38,.82) 0%,rgba(6,42,71,.72) 55%,rgba(6,55,68,.68) 100%);"></div>
+  <div class="container" style="position:relative;z-index:2;">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:52px;flex-wrap:wrap;gap:16px;">
+      <div class="fade-up">
+        <div class="label-tag" style="color:var(--aqua);background:rgba(34,211,238,.1);border-color:rgba(34,211,238,.18);">News & Events</div>
+        <h2 class="section-title" style="color:#fff;margin-bottom:6px;">Latest News &amp; Field Updates</h2>
+        <p style="font-size:15px;color:rgba(255,255,255,.5);font-weight:500;margin:0;">Conservation news and upcoming field events</p>
+      </div>
+      <a href="javascript:void(0)" class="btn fade-up" style="background:rgba(255,255,255,.07);color:rgba(255,255,255,.85);border:1px solid rgba(255,255,255,.15);padding:12px 28px;font-size:14px;backdrop-filter:blur(6px);">View All News</a>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start;">
+      <!-- News -->
+      <div class="fade-up" style="border-radius:20px;overflow:hidden;border:1px solid rgba(255,255,255,.08);backdrop-filter:blur(8px);">
+        <div style="padding:26px 30px;background:rgba(255,255,255,.04);border-bottom:1px solid rgba(255,255,255,.07);cursor:pointer;transition:.25s;" onmouseover="this.style.background='rgba(255,255,255,.09)'" onmouseout="this.style.background='rgba(255,255,255,.04)'">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:11px;">
+            <span style="font-size:10px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase;color:var(--teal);background:rgba(13,148,136,.18);padding:5px 13px;border-radius:20px;">Conservation</span>
+            <span style="font-size:12px;color:rgba(255,255,255,.38);font-weight:500;">June 2026</span>
+          </div>
+          <p style="font-size:16px;font-weight:700;color:#fff;line-height:1.5;margin:0;">AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE Launches Conservation Programmes in Yovoyan and Gberefu in Badagry, Lagos State</p>
+        </div>
+        <div style="padding:26px 30px;background:rgba(255,255,255,.04);border-bottom:1px solid rgba(255,255,255,.07);cursor:pointer;transition:.25s;" onmouseover="this.style.background='rgba(255,255,255,.09)'" onmouseout="this.style.background='rgba(255,255,255,.04)'">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:11px;">
+            <span style="font-size:10px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase;color:#818cf8;background:rgba(99,102,241,.18);padding:5px 13px;border-radius:20px;">Education</span>
+            <span style="font-size:12px;color:rgba(255,255,255,.38);font-weight:500;">June 2026</span>
+          </div>
+          <p style="font-size:16px;font-weight:700;color:#fff;line-height:1.5;margin:0;">Schools for Blue Earth: Environmental Education Initiative Begins</p>
+        </div>
+
+      </div>
+      <!-- Events -->
+      <div class="fade-up" style="border-radius:20px;overflow:hidden;border:1px solid rgba(255,255,255,.08);backdrop-filter:blur(8px);">
+        <div style="padding:20px 30px;border-bottom:1px solid rgba(255,255,255,.07);display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.05);">
+          <h3 style="font-size:14px;font-weight:800;color:#fff;margin:0;letter-spacing:1.5px;text-transform:uppercase;">Upcoming Events</h3>
+          <a href="#contact" style="font-size:12px;font-weight:700;color:var(--aqua);letter-spacing:.5px;transition:.2s;">Register</a>
+        </div>
+        <div style="padding:28px 30px;border-bottom:1px solid rgba(255,255,255,.07);display:flex;gap:22px;align-items:center;cursor:pointer;transition:.25s;background:rgba(255,255,255,.04);" onmouseover="this.style.background='rgba(255,255,255,.09)'" onmouseout="this.style.background='rgba(255,255,255,.04)'">
+          <div style="text-align:center;flex-shrink:0;min-width:46px;">
+            <div style="font-family:'Playfair Display',serif;font-size:32px;font-weight:700;color:var(--aqua);line-height:1;">14</div>
+            <div style="font-size:10px;font-weight:700;color:rgba(255,255,255,.38);text-transform:uppercase;letter-spacing:1px;margin-top:2px;">Jul</div>
+          </div>
+          <div style="width:1px;height:44px;background:rgba(255,255,255,.1);flex-shrink:0;"></div>
+          <div style="flex:1;">
+            <p style="font-size:15px;font-weight:700;color:#fff;margin:0 0 5px;">River Niger Biodiversity Survey; African Wedgefish Ecological Survey</p>
+            <p style="font-size:15px;font-weight:700;color:#fff;margin:0;">Ilorin, Kwara State</p>
+          </div>
+          <span style="font-size:10px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--teal);background:rgba(13,148,136,.18);padding:5px 13px;border-radius:20px;white-space:nowrap;">Field</span>
+        </div>
+        <div style="padding:28px 30px;display:flex;gap:22px;align-items:center;cursor:pointer;transition:.25s;background:rgba(255,255,255,.04);" onmouseover="this.style.background='rgba(255,255,255,.09)'" onmouseout="this.style.background='rgba(255,255,255,.04)'">
+          <div style="text-align:center;flex-shrink:0;min-width:46px;">
+            <div style="font-family:'Playfair Display',serif;font-size:32px;font-weight:700;color:var(--aqua);line-height:1;">22</div>
+            <div style="font-size:10px;font-weight:700;color:rgba(255,255,255,.38);text-transform:uppercase;letter-spacing:1px;margin-top:2px;">Jul</div>
+          </div>
+          <div style="width:1px;height:44px;background:rgba(255,255,255,.1);flex-shrink:0;"></div>
+          <div style="flex:1;">
+            <p style="font-size:15px;font-weight:700;color:#fff;margin:0 0 5px;">Community Water Stewardship Workshop</p>
+            <p style="font-size:15px;font-weight:700;color:#fff;margin:0;">Jebba, Niger State · Jebba, Kwara State · Badagry, Lagos State</p>
+          </div>
+          <span style="font-size:10px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:#818cf8;background:rgba(99,102,241,.18);padding:5px 13px;border-radius:20px;white-space:nowrap;">Workshop</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GET INVOLVED
+</div> (Donate + Volunteer merged) -->
+<section id="get-involved" class="page-section" style="position:relative;overflow:hidden;padding:72px 0;">
+  <video autoplay muted loop playsinline style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;filter:brightness(0.35) saturate(1.2);transform:translateZ(0);">
+    <source src="Image/BLEND 2.mp4" type="video/mp4">
+  </video>
+  <div style="position:absolute;inset:0;z-index:1;background:linear-gradient(135deg,rgba(4,20,40,.85) 0%,rgba(6,42,71,.78) 50%,rgba(8,60,80,.72) 100%);"></div>
+  <div class="container" style="position:relative;z-index:2;">
+    <div class="text-center fade-up" style="margin-bottom:32px;">
+      <div class="label-tag" style="color:var(--aqua);background:rgba(34,211,238,.15)">Get Involved</div>
+      <h2 class="section-title" style="color:#fff;">This Is Where You Come In</h2>
+      <p class="section-sub" style="color:rgba(255,255,255,.7);">Whether you give ₦1,000, $1 or give your time, you become part of something bigger than all of us.</p>
+      <div class="involve-tabs" style="margin:20px auto 0;">
+        <button class="involve-tab active" onclick="switchTab('donate')">💙 Donate</button>
+        <button class="involve-tab" onclick="switchTab('volunteer')">🌿 Volunteer</button>
+      </div>
+    </div>
+    <!-- DONATE PANEL -->
+    <div class="involve-panel active" id="panel-donate">
+      <div class="donate-inner" style="gap:48px;max-width:900px;margin:0 auto;">
+        <div class="donate-text fade-up">
+          <h3 class="section-title" style="color:#fff;font-size:28px;">Your Giving Goes Straight to the Field</h3>
+          <p class="section-sub" style="color:rgba(255,255,255,.7);">We keep our overheads lean so your support reaches the rivers, the schools, and the communities that need it most.</p>
+          <div style="margin-top:18px">
+            <div class="donate-perk" style="margin-bottom:10px;"><span>✓</span> 100% goes directly to conservation programs</div>
+            <div class="donate-perk" style="margin-bottom:10px;"><span>✓</span> Full transparency. Annual reports published</div>
+            <div class="donate-perk" style="margin-bottom:10px;"><span>✓</span> Donors receive impact updates and recognition</div>
+            <div class="donate-perk" style="margin-bottom:0;"><span>✓</span> Secure payment via Paystack</div>
+          </div>
+        </div>
+        <div class="donate-form fade-up" style="padding:28px;">
+          <h3 style="margin-bottom:6px;">Make a Donation</h3>
+          <div style="display:flex;flex-direction:column;gap:10px;margin-top:8px;">
+            <div>
+              <label class="form-label">Currency</label>
+              <div style="display:flex;border:2px solid #e2e8f0;border-radius:8px;overflow:hidden;">
+                <button type="button" id="currBtn-USD" onclick="setCurrency('USD')" style="flex:1;padding:10px;font-size:14px;font-weight:700;background:#fff;color:var(--deep);border:none;cursor:pointer;transition:.2s;">$ Dollar (USD)</button>
+                <button type="button" id="currBtn-NGN" onclick="setCurrency('NGN')" style="flex:1;padding:10px;font-size:14px;font-weight:700;background:var(--teal);color:#fff;border:none;cursor:pointer;transition:.2s;">₦ Naira (NGN)</button>
+              </div>
+            </div>
+            <div><label class="form-label" id="amountLabel">Amount (₦)</label><input class="form-input" id="donateAmount" type="number" placeholder="Enter amount"></div>
+            <div><label class="form-label">Full Name</label><input class="form-input" type="text" placeholder="Your full name"></div>
+            <div><label class="form-label">Email Address</label><input class="form-input" type="email" placeholder="your@email.com"></div>
+            <div><label class="form-label">Frequency</label>
+              <select class="form-input form-select">
+                <option>One-time donation</option><option>Monthly recurring</option><option>Annual recurring</option>
+              </select>
+            </div>
+            <button class="btn-donate" onclick="handleDonate()">Donate Now via Paystack</button>
+            <p style="font-size:12px;color:var(--muted);text-align:center;margin:0">Secure payment. Your details are never shared.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- VOLUNTEER PANEL -->
+    <div class="involve-panel" id="panel-volunteer">
+      <div class="donate-inner" style="gap:48px;max-width:900px;margin:0 auto;">
+        <div class="fade-up">
+          <h3 class="section-title" style="color:#fff;font-size:28px;">Lend Us Your Skills</h3>
+          <p class="section-sub" style="color:rgba(255,255,255,.7);">You do not have to be a scientist to help. If you care about Nigeria's natural world, there is meaningful, real work for you here.</p>
+          <div class="vol-perks" style="margin:20px 0;">
+            <div class="perk" style="color:#fff;">Field Research Support</div>
+            <div class="perk" style="color:#fff;">Community Outreach</div>
+            <div class="perk" style="color:#fff;">Environmental Education</div>
+            <div class="perk" style="color:#fff;">Photography & Media</div>
+            <div class="perk" style="color:#fff;">Policy Research</div>
+            <div class="perk" style="color:#fff;">Fundraising Support</div>
+            <div class="perk" style="color:#fff;">Event Coordination</div>
+            <div class="perk" style="color:#fff;">Social Media</div>
+          </div>
+        </div>
+        <div class="donate-form fade-up" style="padding:28px;">
+          <h3 style="margin-bottom:6px;">Apply to Volunteer</h3>
+          <form onsubmit="handleVolunteer(event)" style="display:flex;flex-direction:column;gap:10px;margin-top:8px;">
+            <div class="form-row">
+              <div><label class="form-label">First Name</label><input class="form-input" type="text" placeholder="First name" required></div>
+              <div><label class="form-label">Last Name</label><input class="form-input" type="text" placeholder="Last name" required></div>
+            </div>
+            <div><label class="form-label">Email Address</label><input class="form-input" type="email" placeholder="your@email.com" required></div>
+            <div><label class="form-label">Area of Interest</label>
+              <select class="form-input form-select">
+                <option>Field Research</option><option>Education & Training</option><option>Media & Communications</option><option>Policy & Advocacy</option><option>General Support</option>
+              </select>
+            </div>
+            <button type="submit" class="btn-donate">Submit Application</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="sponsors-strip" style="position:relative;z-index:2;">
+    <div class="container">
+      <p class="sponsors-label">Our Partners &amp; Sponsors</p>
+      <div class="sponsors-row">
+        <img src="Image/s1.jpg" alt="Sponsor" class="sponsor-logo">
+        <img src="Image/s2.jpg" alt="Sponsor" class="sponsor-logo">
+        <img src="Image/s3.jpg" alt="Sponsor" class="sponsor-logo">
+        <img src="Image/s4.jpg" alt="Sponsor" class="sponsor-logo">
+        <img src="Image/s5.jpg" alt="Sponsor" class="sponsor-logo">
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- CONTACT -->
+<section id="contact" class="page-section">
+  <!-- Header band -->
+  <div style="background:linear-gradient(135deg,#041428 0%,#062a47 55%,#083c50 100%);padding:80px 0 56px;">
+    <div class="container" style="text-align:center;">
+      <div class="label-tag" style="color:var(--aqua);background:rgba(34,211,238,.1);border-color:rgba(34,211,238,.18);">Contact Us</div>
+      <h2 class="section-title" style="color:#fff;margin-bottom:12px;">Let us Talk</h2>
+      <p style="font-size:17px;color:rgba(255,255,255,.65);max-width:560px;margin:0 auto;line-height:1.8;font-weight:500;">Whether you are a potential partner, a curious supporter, or simply want to learn more — reach out. We respond to every message personally.</p>
+    </div>
+  </div>
+  <!-- Content -->
+  <div style="background:#fff;padding:64px 0 80px;">
+  <div class="container">
+    <div class="grid-2" style="gap:56px;align-items:start;">
+      <!-- Left: info + partners -->
+      <div class="fade-up">
+        <h3 style="font-family:'Playfair Display',serif;font-size:24px;font-weight:700;color:var(--deep);margin-bottom:20px;">Get in Touch</h3>
+        <p style="font-size:15px;font-weight:500;color:var(--muted);margin-bottom:28px;line-height:1.7;">Connect with our team directly through any of the channels below.</p>
+        <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:20px;">
+          <div style="display:flex;align-items:center;gap:12px;"><span style="width:36px;height:36px;background:rgba(13,148,136,.1);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="fa-solid fa-location-dot" style="color:var(--teal);font-size:15px;"></i></span><p style="font-size:14px;font-weight:500;color:var(--muted);margin:0;">8 SB Olaleye Street, Gaa-Akanbi, Ilorin, Kwara State</p></div>
+          <div style="display:flex;align-items:center;gap:12px;"><span style="width:36px;height:36px;background:rgba(13,148,136,.1);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="fa-solid fa-envelope" style="color:var(--teal);font-size:15px;"></i></span><p style="font-size:14px;font-weight:500;color:var(--muted);margin:0;">atesinitiative@gmail.com</p></div>
+          <div style="display:flex;align-items:center;gap:12px;"><span style="width:36px;height:36px;background:rgba(13,148,136,.1);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="fa-solid fa-globe" style="color:var(--teal);font-size:15px;"></i></span><p style="font-size:14px;font-weight:500;color:var(--muted);margin:0;">aqualifeinitiative.org</p></div>
+        </div>
+        <div class="social-links" style="margin-bottom:24px;">
+          <a href="https://x.com/atesinitiative" target="_blank" class="social-link"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="https://www.instagram.com/atesinitiative/" target="_blank" class="social-link"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="social-link"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" class="social-link"><i class="fa-brands fa-linkedin-in"></i></a>
+        </div>
+        <div style="border-top:1px solid #e8eef4;padding-top:20px;">
+          <p style="font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:12px;">Our Partners</p>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <span class="partner-logo" style="height:36px;width:auto;padding:0 14px;font-size:13px;">Government</span>
+            <span class="partner-logo" style="height:36px;width:auto;padding:0 14px;font-size:13px;">Academia</span>
+            <span class="partner-logo" style="height:36px;width:auto;padding:0 14px;font-size:13px;">UN Environment</span>
+            <span class="partner-logo" style="height:36px;width:auto;padding:0 14px;font-size:13px;">Civil Society</span>
+            <span class="partner-logo" style="height:36px;width:auto;padding:0 14px;font-size:13px;">Media</span>
+          </div>
+        </div>
+      </div>
+      <!-- Right: form -->
+      <div class="contact-form-wrap fade-up" style="padding:24px;">
+        <h3 style="margin-bottom:6px;">Send a Message</h3>
+        <p style="font-size:14px;font-weight:500;color:var(--muted);margin-bottom:16px;">We usually reply within one business day.</p>
+        <form onsubmit="handleContact(event)" style="display:flex;flex-direction:column;gap:10px">
+          <div class="form-row">
+            <input class="form-input" type="text" placeholder="First name" required>
+            <input class="form-input" type="text" placeholder="Last name" required>
+          </div>
+          <input class="form-input" type="email" placeholder="Email address" required>
+          <select class="form-input form-select">
+            <option>General Enquiry</option><option>Partnership Proposal</option><option>Donation Enquiry</option><option>Volunteer Application</option><option>Media & Press</option><option>Research Collaboration</option>
+          </select>
+          <textarea class="form-input form-textarea" placeholder="Your message…" required style="min-height:80px;"></textarea>
+          <button type="submit" class="btn btn-primary" style="align-self:flex-start">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+
+<!-- GALLERY -->
+<section id="gallery" class="page-section" style="position:relative;overflow:hidden;min-height:100vh;padding:0;">
+  <div style="background:linear-gradient(135deg,#041428 0%,#062a47 55%,#083c50 100%);padding:80px 0 56px;">
+    <div class="container" style="text-align:center;">
+      <div class="label-tag" style="color:var(--aqua);background:rgba(34,211,238,.12);">Our Gallery</div>
+      <h2 class="section-title" style="color:#fff;margin-bottom:14px;">Field, Community &amp; Team</h2>
+      <p style="font-size:16px;color:rgba(255,255,255,.65);max-width:560px;margin:0 auto;">A visual record of AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE's work across Africa's waterways, classrooms, and communities.</p>
+    </div>
+  </div>
+  <div style="background:#f0f9ff;padding:56px 0 80px;">
+    <div class="container">
+      <div class="gallery-filters">
+        <button class="gf-btn active" onclick="filterGallery('all',this)">All</button>
+        <button class="gf-btn" onclick="filterGallery('video',this)">Video</button>
+        <button class="gf-btn" onclick="filterGallery('picture',this)">Picture</button>
+      </div>
+      <div class="gallery-grid" id="gallery-grid">
+        <div class="gallery-item" data-cat="picture" onclick="openLightbox('Image/gallery/1.png','AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE')"><img src="Image/gallery/1.png" alt="Gallery"><div class="gallery-item-overlay"><span>AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE</span></div></div>
+        <div class="gallery-item" data-cat="picture" onclick="openLightbox('Image/gallery/2.png','AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE')"><img src="Image/gallery/2.png" alt="Gallery"><div class="gallery-item-overlay"><span>AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE</span></div></div>
+        <div class="gallery-item" data-cat="picture" onclick="openLightbox('Image/gallery/3.png','AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE')"><img src="Image/gallery/3.png" alt="Gallery"><div class="gallery-item-overlay"><span>AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE</span></div></div>
+        <div class="gallery-item" data-cat="picture" onclick="openLightbox('Image/gallery/4.png','AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE')"><img src="Image/gallery/4.png" alt="Gallery"><div class="gallery-item-overlay"><span>AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE</span></div></div>
+        <div class="gallery-item" data-cat="picture" onclick="openLightbox('Image/gallery/5.png','AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE')"><img src="Image/gallery/5.png" alt="Gallery"><div class="gallery-item-overlay"><span>AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE</span></div></div>
+        <div class="gallery-item" data-cat="picture" onclick="openLightbox('Image/gallery/6.png','AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE')"><img src="Image/gallery/6.png" alt="Gallery"><div class="gallery-item-overlay"><span>AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE</span></div></div>
+        <div class="gallery-item" data-cat="picture" onclick="openLightbox('Image/gallery/7.png','AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE')"><img src="Image/gallery/7.png" alt="Gallery"><div class="gallery-item-overlay"><span>AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE</span></div></div>
+        <div class="gallery-item" data-cat="picture" onclick="openLightbox('Image/gallery/8.png','AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE')"><img src="Image/gallery/8.png" alt="Gallery"><div class="gallery-item-overlay"><span>AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE</span></div></div>
+        <div class="gallery-item" data-cat="picture" onclick="openLightbox('Image/gallery/10.png','AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE')"><img src="Image/gallery/10.png" alt="Gallery"><div class="gallery-item-overlay"><span>AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE</span></div></div>
+        <div class="gallery-item" data-cat="picture" onclick="openLightbox('Image/gallery/11.png','AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE')"><img src="Image/gallery/11.png" alt="Gallery"><div class="gallery-item-overlay"><span>AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE</span></div></div>
+        <div class="gallery-item" data-cat="picture" onclick="openLightbox('Image/gallery/12.png','AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE')"><img src="Image/gallery/12.png" alt="Gallery"><div class="gallery-item-overlay"><span>AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE</span></div></div>
+        <div class="gallery-item" data-cat="picture" onclick="openLightbox('Image/gallery/13.png','AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE')"><img src="Image/gallery/13.png" alt="Gallery"><div class="gallery-item-overlay"><span>AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE</span></div></div>
+        <div class="gallery-item" data-cat="picture" onclick="openLightbox('Image/gallery/14.png','AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE')"><img src="Image/gallery/14.png" alt="Gallery"><div class="gallery-item-overlay"><span>AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE</span></div></div>
+        <div class="gallery-item" data-cat="picture" onclick="openLightbox('Image/gallery/15.png','AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE')"><img src="Image/gallery/15.png" alt="Gallery"><div class="gallery-item-overlay"><span>AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE</span></div></div>
+        <div class="gallery-item" data-cat="picture" onclick="openLightbox('Image/gallery/16.png','AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE')"><img src="Image/gallery/16.png" alt="Gallery"><div class="gallery-item-overlay"><span>AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE</span></div></div>
+        <div class="gallery-item" data-cat="picture" onclick="openLightbox('Image/gallery/17.png','AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE')"><img src="Image/gallery/17.png" alt="Gallery"><div class="gallery-item-overlay"><span>AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE</span></div></div>
+        <div class="gallery-item" data-cat="picture" onclick="openLightbox('Image/gallery/18.png','AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE')"><img src="Image/gallery/18.png" alt="Gallery"><div class="gallery-item-overlay"><span>AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE</span></div></div>
+        <div class="gallery-item" data-cat="picture" onclick="openLightbox('Image/gallery/19.png','AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE')"><img src="Image/gallery/19.png" alt="Gallery"><div class="gallery-item-overlay"><span>AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE</span></div></div>
+        <div class="gallery-item" data-cat="picture" onclick="openLightbox('Image/gallery/20.png','AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE')"><img src="Image/gallery/20.png" alt="Gallery"><div class="gallery-item-overlay"><span>AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE</span></div></div>
+        <div class="gallery-item" data-cat="picture" onclick="openLightbox('Image/gallery/21.png','AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE')"><img src="Image/gallery/21.png" alt="Gallery"><div class="gallery-item-overlay"><span>AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE</span></div></div>
+        <div class="gallery-item" data-cat="picture" onclick="openLightbox('Image/gallery/22.png','AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE')"><img src="Image/gallery/22.png" alt="Gallery"><div class="gallery-item-overlay"><span>AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE</span></div></div>
+        <div class="gallery-item" data-cat="picture" onclick="openLightbox('Image/gallery/23.png','AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE')"><img src="Image/gallery/23.png" alt="Gallery"><div class="gallery-item-overlay"><span>AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE</span></div></div>
+        <div class="gallery-item" data-cat="picture" onclick="openLightbox('Image/gallery/24.png','AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE')"><img src="Image/gallery/24.png" alt="Gallery"><div class="gallery-item-overlay"><span>AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE</span></div></div>
+        <div class="gallery-item" data-cat="picture" onclick="openLightbox('Image/gallery/25.png','AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE')"><img src="Image/gallery/25.png" alt="Gallery"><div class="gallery-item-overlay"><span>AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE</span></div></div>
+        <div class="gallery-item" data-cat="picture" onclick="openLightbox('Image/gallery/26.png','AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE')"><img src="Image/gallery/26.png" alt="Gallery"><div class="gallery-item-overlay"><span>AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE</span></div></div>
+        <div class="gallery-item" data-cat="picture" onclick="openLightbox('Image/gallery/27.png','AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE')"><img src="Image/gallery/27.png" alt="Gallery"><div class="gallery-item-overlay"><span>AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE</span></div></div>
+        <div class="gallery-item" data-cat="picture" onclick="openLightbox('Image/gallery/28.png','AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE')"><img src="Image/gallery/28.png" alt="Gallery"><div class="gallery-item-overlay"><span>AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE</span></div></div>
+        <div class="gallery-item gallery-item-video" data-cat="video" onclick="openLightbox('Image/Gallery/vdo 1.mp4','AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE')"><div class="play-icon"><i class="fa-solid fa-play"></i></div><div class="gallery-item-overlay"><span>AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LIGHTBOX -->
+<div id="gallery-lb" onclick="if(event.target===this)closeLightbox()">
+  <button id="gallery-lb-close" onclick="closeLightbox()">✕</button>
+  <img id="gallery-lb-img" src="" alt="">
+  <video id="gallery-lb-vid" src="" controls style="display:none;"></video>
+  <div id="gallery-lb-caption"></div>
+</div>
+
+<!-- FOOTER -->
+<footer id="footer" style="position:relative;overflow:hidden;padding:28px 0 16px;">
+  <video autoplay muted loop playsinline style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;filter:brightness(0.3) saturate(1.2);transform:translateZ(0);">
+    <source src="Image/BLEND 5.mp4" type="video/mp4">
+  </video>
+  <div style="position:absolute;inset:0;z-index:1;background:linear-gradient(135deg,rgba(4,20,40,.88) 0%,rgba(6,42,71,.80) 50%,rgba(8,60,80,.75) 100%);"></div>
+  <div class="container" style="position:relative;z-index:2;">
+    <div class="footer-grid" style="margin-bottom:16px;">
+      <div class="footer-brand">
+        <div style="display:flex;align-items:center;gap:6px;">
+          <a href="#" class="nav-logo" style="display:inline-block;flex-shrink:0;background:rgba(255,255,255,0.92);border-radius:14px;padding:6px 10px;box-shadow:0 4px 16px rgba(0,0,0,0.3);">
+            <img src="Image/Ates bold.png" alt="AQUALIFE Logo" style="height:70px;width:auto;object-fit:contain;display:block;">
+          </a>
+          <p style="margin:0;">Protecting aquatic biodiversity and ecosystems through research, conservation, education, and advocacy across Nigeria and West Africa.</p>
+        </div>
+        <div class="footer-social" style="margin-top:12px">
+          <a href="https://x.com/atesinitiative" target="_blank"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="https://www.instagram.com/atesinitiative/" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+        </div>
+      </div>
+      <div class="footer-col"><h4>Explore</h4><ul><li><a href="javascript:void(0)" onclick="showPage('home')">Home</a></li><li><a href="javascript:void(0)" onclick="showPage('about')">About Us</a></li><li><a href="javascript:void(0)" onclick="showPage('programs')">Programs</a></li><li><a href="javascript:void(0)" onclick="showPage('team')">Our Team</a></li><li><a href="javascript:void(0)" onclick="showPage('news')">News &amp; Events</a></li></ul></div>
+      <div class="footer-col"><h4>Get Involved</h4><ul><li><a href="javascript:void(0)" onclick="showPage('involve')">Donate</a></li><li><a href="javascript:void(0)" onclick="showPage('involve')">Volunteer</a></li><li><a href="javascript:void(0)" onclick="showPage('contact')">Contact Us</a></li></ul></div>
+    </div>
+    <div class="footer-bottom" style="padding-top:12px;">
+      <p>© 2026 AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE. All rights reserved. Ilorin, Kwara State, Nigeria</p>
+      <p>Built by <a href="https://henryogun.com" style="color:var(--teal)">Onatham Technologies</a></p>
+    </div>
+  </div>
+</footer>
+
+<button id="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+// PARTICLES
+const pc = document.getElementById('particles');
+for (let i = 0; i < 20; i++) {
+  const p = document.createElement('div');
+  p.className = 'particle';
+  p.style.cssText = `left:${Math.random()*100}%;width:${2+Math.random()*4}px;height:${2+Math.random()*4}px;animation-duration:${8+Math.random()*16}s;animation-delay:${Math.random()*8}s;opacity:${0.1+Math.random()*0.3}`;
+  pc.appendChild(p);
+}
+
+// BACK TO TOP
+window.addEventListener('scroll', () => {
+  document.getElementById('back-top').classList.toggle('show', window.scrollY > 400);
+});
+
+// MOBILE MENU
+function openMobile() { document.getElementById('mobileMenu').classList.add('open'); document.body.style.overflow = 'hidden'; }
+function closeMobile() { document.getElementById('mobileMenu').classList.remove('open'); document.body.style.overflow = ''; }
+
+// POPUP
+setTimeout(() => document.getElementById('popup').classList.add('show'), 4000);
+function closePopup() { document.getElementById('popup').classList.remove('show'); }
+document.getElementById('popup').addEventListener('click', function(e) { if (e.target === this) closePopup(); });
+
+// FADE IN OBSERVER
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => { if (e.isIntersecting) setTimeout(() => e.target.classList.add('visible'), i * 80); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+
+// COUNT UP
+function countUp(el, target) {
+  let n = 0, step = target / 60;
+  const t = setInterval(() => {
+    n += step;
+    if (n >= target) { el.textContent = target; clearInterval(t); return; }
+    el.textContent = Math.floor(n);
+  }, 25);
+}
+new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.querySelectorAll('[data-count]').forEach(el => countUp(el, +el.dataset.count));
+    }
+  });
+}, { threshold: 0.3 }).observe(document.getElementById('stats'));
+
+// DONATE AMOUNTS
+function setAmount(btn, val) {
+  document.querySelectorAll('.amount-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const input = document.getElementById('donateAmount');
+  if (val) { input.value = val; } else { input.value = ''; input.focus(); }
+}
+
+// GET INVOLVED TABS
+function switchTab(tab) {
+  document.querySelectorAll('.involve-tab').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.involve-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('panel-' + tab).classList.add('active');
+  event.currentTarget.classList.add('active');
+}
+
+// CURRENCY TOGGLE
+let selectedCurrency = 'NGN';
+function setCurrency(cur) {
+  selectedCurrency = cur;
+  const isNGN = cur === 'NGN';
+  document.getElementById('currBtn-NGN').style.background = isNGN ? 'var(--teal)' : '#fff';
+  document.getElementById('currBtn-NGN').style.color = isNGN ? '#fff' : 'var(--deep)';
+  document.getElementById('currBtn-USD').style.background = !isNGN ? 'var(--teal)' : '#fff';
+  document.getElementById('currBtn-USD').style.color = !isNGN ? '#fff' : 'var(--deep)';
+  document.getElementById('amountLabel').textContent = isNGN ? 'Amount (₦)' : 'Amount ($)';
+  document.getElementById('donateAmount').placeholder = isNGN ? 'Enter amount in Naira' : 'Enter amount in USD';
+}
+
+// FORM HANDLERS
+function handleDonate() {
+  const amt = document.getElementById('donateAmount').value;
+  if (!amt || isNaN(amt) || +amt <= 0) { alert('Please enter a valid donation amount.'); return; }
+  const symbol = selectedCurrency === 'NGN' ? '₦' : '$';
+  const formatted = selectedCurrency === 'NGN' ? `₦${(+amt).toLocaleString()}` : `$${(+amt).toLocaleString()}`;
+  alert(`Thank you for your generous donation of ${formatted}!\n\nOur payment gateway is being set up. We will contact you to complete your donation.\n\nEmail: atesinitiative@gmail.com`);
+}
+function handleVolunteer(e) {
+  e.preventDefault();
+  alert('Thank you for applying to volunteer with AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE!\n\nWe will review your application and be in touch within 5 working days.\n\nWelcome to the team! 🌊');
+}
+function handleContact(e) {
+  e.preventDefault();
+  alert('Thank you for your message.\n\nA member of our team will respond within 1 to 2 business days.\n\nThe AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE Team');
+}
+function handleNewsletter() {
+  const el = document.querySelector('.newsletter-input');
+  if (!el.value || !el.value.includes('@')) { alert('Please enter a valid email address.'); return; }
+  alert('Thank you for subscribing to the AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE newsletter! You will hear from us soon. 🌊');
+  el.value = '';
+}
+
+// PROGRAM MODAL
+const _progData = {};
+function openProgModal(tag, title, img, icon, bg, text) {
+  document.getElementById('prog-modal-tag').textContent = tag;
+  document.getElementById('prog-modal-title').textContent = title;
+  document.getElementById('prog-modal-text').textContent = text;
+  const wrap = document.getElementById('prog-modal-img-wrap');
+  if (img) {
+    wrap.innerHTML = '<img id="prog-modal-img" src="'+img+'" alt="'+title+'">';
+  } else {
+    wrap.innerHTML = '<div id="prog-modal-img-placeholder" style="background:'+bg+'"><i class="'+icon+'" style="font-size:56px;color:rgba(255,255,255,.8);"></i></div>';
+  }
+  document.getElementById('prog-modal-overlay').classList.add('show');
+  document.body.style.overflow = 'hidden';
+}
+function closeProgModal() {
+  document.getElementById('prog-modal-overlay').classList.remove('show');
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeProgModal(); });
+
+</script>
+
+
+<style>#team-row::-webkit-scrollbar{display:none;}</style>
+<script>
+var teamPause=false;
+(function(){
+  var r=document.getElementById('team-row');
+  if(!r)return;
+  var pos=0;
+  r.addEventListener('mouseenter',function(){teamPause=true;});
+  r.addEventListener('mouseleave',function(){teamPause=false;});
+  function step(){
+    if(!teamPause){
+      pos+=0.6;
+      if(pos>=r.scrollWidth-r.clientWidth) pos=0;
+      r.scrollLeft=pos;
+    }
+    requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+})();
+</script>
+
+<script>
+var PAGE_MAP = {
+  home:     ['hero','stats'],
+  about:    ['about','mission'],
+  programs: ['programs'],
+  team:     ['team'],
+  news:     ['news-events'],
+  gallery:  ['gallery'],
+  involve:  ['get-involved'],
+  contact:  ['contact']
+};
+
+function showPage(name) {
+  Object.values(PAGE_MAP).forEach(function(ids){
+    ids.forEach(function(id){
+      var el = document.getElementById(id);
+      if(el){ el.classList.remove('active'); el.classList.add('page-section'); }
+    });
+  });
+  (PAGE_MAP[name]||['hero','stats']).forEach(function(id){
+    var el = document.getElementById(id);
+    if(el){ el.classList.add('active'); }
+  });
+  document.querySelectorAll('.nav-links a').forEach(function(a){
+    a.classList.remove('nav-active');
+    if(a.getAttribute('onclick') && a.getAttribute('onclick').indexOf("'"+name+"'") !== -1){
+      a.classList.add('nav-active');
+    }
+  });
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// Init on load
+window.addEventListener('DOMContentLoaded', function(){
+  showPage('home');
+});
+
+// Gallery filter
+function filterGallery(cat, btn) {
+  document.querySelectorAll('.gf-btn').forEach(function(b){ b.classList.remove('active'); });
+  btn.classList.add('active');
+  document.querySelectorAll('.gallery-item').forEach(function(item){
+    if(cat === 'all' || item.getAttribute('data-cat') === cat){
+      item.style.display = '';
+    } else {
+      item.style.display = 'none';
+    }
+  });
+}
+
+// Lightbox
+function openLightbox(src, caption) {
+  var lb = document.getElementById('gallery-lb');
+  var img = document.getElementById('gallery-lb-img');
+  var vid = document.getElementById('gallery-lb-vid');
+  var isVideo = src.match(/\.mp4$/i);
+  if(isVideo) {
+    img.style.display = 'none'; img.src = '';
+    vid.style.display = 'block'; vid.src = src; vid.play();
+  } else {
+    vid.style.display = 'none'; vid.pause(); vid.src = '';
+    img.style.display = ''; img.src = src;
+  }
+  document.getElementById('gallery-lb-caption').textContent = caption || '';
+  lb.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeLightbox() {
+  document.getElementById('gallery-lb').classList.remove('open');
+  var img = document.getElementById('gallery-lb-img');
+  var vid = document.getElementById('gallery-lb-vid');
+  img.src = ''; vid.pause(); vid.src = ''; vid.style.display = 'none'; img.style.display = '';
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', function(e){
+  if(e.key === 'Escape') closeLightbox();
+});
+</script>
+
+</body>
+</html>
