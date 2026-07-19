@@ -1007,7 +1007,7 @@ function openMobile() { document.getElementById('mobileMenu').classList.add('ope
 function closeMobile() { document.getElementById('mobileMenu').classList.remove('open'); document.body.style.overflow = ''; }
 
 // POPUP
-setTimeout(() => document.getElementById('popup').classList.add('show'), 4000);
+// popup auto-show disabled
 function closePopup() { document.getElementById('popup').classList.remove('show'); }
 document.getElementById('popup').addEventListener('click', function(e) { if (e.target === this) closePopup(); });
 
