@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE | Protecting Aquatic Life & Ecosystems</title>
 <meta name="description" content="AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE (ATES) is a non-profit, non-political organisation protecting aquatic biodiversity and ecosystems through research, conservation, community engagement, and evidence-based policy advocacy across Nigeria and West Africa.">
+<link rel="icon" type="image/png" href="Image/reworked logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -368,18 +369,58 @@ button { cursor: pointer; font-family: inherit; border: none; outline: none; }
   .impact-grid { grid-template-columns: 1fr; }
   .gallery-grid { grid-template-columns: 1fr 1fr; }
   .g1, .g5 { grid-column: span 2; }
-  .footer-grid { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr 1fr; row-gap: 24px; }
+  .footer-brand { grid-column: 1 / -1; }
+  #footer { padding: 24px 0 12px !important; }
+  .footer-col h4 { font-size: 12px; margin-bottom: 10px; }
+  .footer-col ul li a { font-size: 13px; }
+  .footer-col ul { gap: 7px; }
+  .footer-bottom { flex-direction: column; align-items: flex-start; gap: 4px; padding-top: 10px !important; }
+  .footer-bottom p { font-size: 11px; }
+  .footer-brand p { font-size: 13px; max-width: 100%; }
+  .footer-brand > div { align-items: flex-start; }
+  #footer .nav-logo img { height: 50px !important; }
   .newsletter-form { flex-direction: column; }
   .form-row { grid-template-columns: 1fr; }
   .hero-cta { flex-direction: column; }
   .vol-perks, .about-values { grid-template-columns: 1fr; }
   .amount-grid { grid-template-columns: repeat(2, 1fr); }
-  .about-img-badge { right: 8px; }
+  /* About image — reduce height and fix badge overflow on mobile */
+  .about-img-main { height: 280px; }
+  .about-img-badge { right: 12px; bottom: -20px; padding: 16px 20px; }
+  .about-img-badge .num { font-size: 26px; }
+  .about-img-wrap { padding-bottom: 32px; overflow: hidden; }
+  /* Nav logo fix on mobile */
+  .nav-logo { margin-left: 0 !important; }
+  .nav-logo img { height: 70px !important; }
+  /* Hero text fix */
+  .hero-sub { font-size: 16px; }
+  /* Mission pillars fix — reset custom grid-column on mobile */
+  .mission-pillars { grid-template-columns: 1fr 1fr; }
+  .pillar[style*="grid-column"] { grid-column: span 1 !important; }
+  /* Get Involved padding fix */
+  #get-involved { padding-top: 90px !important; }
+  /* Sponsors strip — compact on mobile */
+  .sponsors-strip { padding: 16px 0; }
+  .sponsors-label { margin-bottom: 10px; font-size: 10px; letter-spacing: 1px; }
+  .sponsors-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; max-width: 320px; margin: 0 auto; }
+  .sponsor-logo { height: 40px; width: 100%; max-width: 100%; object-fit: contain; }
+  /* About values grid — collapse to 1 column */
+  .about-vals-grid { grid-template-columns: 1fr !important; }
+  /* News & Events grid — collapse to 1 column */
+  .news-grid { grid-template-columns: 1fr !important; gap: 24px !important; }
 }
 @media (max-width: 480px) {
   .stats-grid, .gallery-grid { grid-template-columns: 1fr; }
   .g1, .g5 { grid-column: span 1; }
   .mission-pillars { grid-template-columns: 1fr; }
+  .pillar[style*="grid-column"] { grid-column: span 1 !important; }
+  .hero-sub { font-size: 15px; }
+  .hero-cta .btn { width: 100%; text-align: center; }
+  #get-involved { padding-top: 80px !important; }
+  .nav-logo img { height: 55px !important; }
+  .about-img-main { height: 240px; }
+  .about-img-badge { display: none; }
 }
 
 /* ── PROGRAM MODAL ─────────────────────────────────────────────── */
@@ -461,10 +502,10 @@ button { cursor: pointer; font-family: inherit; border: none; outline: none; }
 <div class="popup-overlay" id="popup">
   <div class="popup-box">
     <button class="popup-close" onclick="closePopup()">✕</button>
-    <img src="Image/Ates bold.png" alt="AQUALIFE Logo" style="height:130px;width:auto;object-fit:contain;margin:0 auto 12px;display:block;mix-blend-mode:multiply;">
+    <img src="Image/reworked logo.png" alt="AQUALIFE Logo" style="height:130px;width:auto;object-fit:contain;margin:0 auto 12px;display:block;mix-blend-mode:multiply;">
     <h2>Help Protect Our Waters</h2>
     <p>Join AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE in safeguarding Africa's aquatic ecosystems. Your support, however large or small, makes a real, lasting difference.</p>
-    <a href="#donate" onclick="closePopup()" class="btn btn-primary" style="width:100%;justify-content:center;margin-bottom:8px;">Make a Donation</a>
+    <!-- <a href="#donate" onclick="closePopup()" class="btn btn-primary" style="width:100%;justify-content:center;margin-bottom:8px;">Make a Donation</a> -->
     <a href="#volunteer" onclick="closePopup()" class="btn" style="width:100%;justify-content:center;background:#f1f5f9;color:#062a47;">Become a Volunteer</a>
   </div>
 </div>
@@ -519,7 +560,7 @@ button { cursor: pointer; font-family: inherit; border: none; outline: none; }
 
 <!-- HERO -->
 <section id="hero" class="page-section active">
-  <video class="hero-video" autoplay muted loop playsinline>
+  <video class="hero-video" autoplay muted loop playsinline preload="none">
     <source src="NEW VIDEO.mp4" type="video/mp4">
   </video>
   <div class="hero-overlay"></div>
@@ -558,8 +599,10 @@ button { cursor: pointer; font-family: inherit; border: none; outline: none; }
         <img src="Image/s1.jpg" alt="Sponsor" class="sponsor-logo">
         <img src="Image/s2.jpg" alt="Sponsor" class="sponsor-logo">
         <img src="Image/s3.jpg" alt="Sponsor" class="sponsor-logo">
-        <img src="Image/s4.jpg" alt="Sponsor" class="sponsor-logo">
         <img src="Image/s5.jpg" alt="Sponsor" class="sponsor-logo">
+        <img src="Image/s6.jpg" alt="Sponsor" class="sponsor-logo">
+        <img src="Image/1wild.jpg" alt="Sponsor" class="sponsor-logo">
+        <img src="Image/Indianapolis.jpg" alt="Sponsor" class="sponsor-logo">
       </div>
     </div>
   </div>
@@ -571,7 +614,7 @@ button { cursor: pointer; font-family: inherit; border: none; outline: none; }
     <div class="grid-2">
       <div class="about-img-wrap fade-up">
         <div class="about-img-main" style="font-size:0;">
-          <img src="Image/AQUA 2.png" alt="AQUALIFE" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;">
+          <img src="Image/AQUA 2.jpg" alt="AQUALIFE" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;">
         </div>
       </div>
       <div class="fade-up">
@@ -582,7 +625,7 @@ button { cursor: pointer; font-family: inherit; border: none; outline: none; }
           <p style="font-size:12px;font-weight:700;color:var(--teal);letter-spacing:.5px;text-transform:uppercase;margin-bottom:4px">Our Vision</p>
           <p style="font-size:14px;font-weight:600;color:var(--deep);line-height:1.65;font-style:italic">"To become a leading environmental conservation organisation advancing sustainable aquatic ecosystems, biodiversity protection, and climate resilience in Nigeria and West Africa."</p>
         </div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px 32px;margin-top:22px;">
+        <div class="about-vals-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:10px 32px;margin-top:22px;">
           <div style="display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:var(--deep);"><span style="width:7px;height:7px;border-radius:50%;background:var(--teal);flex-shrink:0;display:block;"></span>Environmental Stewardship</div>
           <div style="display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:var(--deep);"><span style="width:7px;height:7px;border-radius:50%;background:var(--teal);flex-shrink:0;display:block;"></span>Scientific Integrity</div>
           <div style="display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:var(--deep);"><span style="width:7px;height:7px;border-radius:50%;background:var(--teal);flex-shrink:0;display:block;"></span>Community Participation</div>
@@ -597,7 +640,7 @@ button { cursor: pointer; font-family: inherit; border: none; outline: none; }
 
 <!-- MISSION -->
 <section id="mission" class="section page-section" style="position:relative;overflow:hidden;padding:72px 0;">
-  <video autoplay muted loop playsinline style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;filter:brightness(0.35) saturate(1.2);transform:translateZ(0);">
+  <video autoplay muted loop playsinline preload="none" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;filter:brightness(0.35) saturate(1.2);transform:translateZ(0);">
     <source src="Image/BLEND 1.mp4" type="video/mp4">
   </video>
   <div style="position:absolute;inset:0;z-index:1;background:linear-gradient(135deg,rgba(4,20,40,.82) 0%,rgba(6,42,71,.72) 50%,rgba(8,60,80,.68) 100%);"></div>
@@ -626,11 +669,11 @@ button { cursor: pointer; font-family: inherit; border: none; outline: none; }
       <p class="section-sub">Six programmes. One purpose: to protect Nigeria's water worlds through science, community partnership, and action in the field.</p>
     </div>
     <div class="grid-3">
-      <div class="program-card fade-up"><div class="program-img p1" style="padding:0;overflow:hidden;"><img src="Image/Bio D.png" alt="Aquatic Species Mapping" style="width:100%;height:100%;object-fit:fill;display:block;"></div><div class="program-body"><div class="program-tag">Biodiversity</div><h3>Aquatic Species Mapping</h3><p>Protecting aquatic biodiversity begins with knowing what species exist and where they occur. We map fish diversity across rivers, reservoirs, lagoons, and coastal waters using field surveys, DNA barcoding, and ecological assessments.</p><a href="javascript:void(0)" class="program-link" onclick="openProgModal('Biodiversity','Aquatic Species Mapping','Image/Bio D.png','','#0a3d62','Protecting aquatic biodiversity begins with knowing what species exist and where they occur. In Nigeria, the team has mapped fish diversity across rivers, reservoirs, lagoons, and coastal waters using field surveys, DNA barcoding, and ecological assessments. The work has revealed cryptic fish diversity, updated species inventories, and identified threatened freshwater and marine species, providing critical baseline data for conservation planning, sustainable fisheries management, and the long-term protection of Nigeria\'s aquatic ecosystems.')">Learn more</a></div></div>
-      <div class="program-card fade-up"><div class="program-img p2" style="padding:0;overflow:hidden;position:relative;"><img src="Image/restore.png" alt="Watershed Restoration" style="width:100%;height:100%;object-fit:fill;display:block;"><div style="position:absolute;inset:0;background:linear-gradient(135deg,rgba(6,42,71,.45) 0%,rgba(13,148,136,.3) 60%,rgba(34,211,238,.15) 100%);mix-blend-mode:multiply;"></div></div><div class="program-body"><div class="program-tag">Restoration</div><h3>Watershed Restoration</h3><p>We strive to ensure coastal waters, rivers, and wetland resources are restored through local participation, reducing and reversing anthropogenic impacts that are pushing aquatic life to the edge.</p><a href="javascript:void(0)" class="program-link" onclick="openProgModal('Restoration','Watershed Restoration','Image/restore.png','','#064e3b','We restore damaged rivers, wetlands, and aquatic habitats through native species planting, erosion control, and targeted pollution reduction. Degraded riverbanks lose their ability to filter water, support biodiversity, and protect communities from flooding. Our restoration work reverses this damage and gives aquatic ecosystems the chance to recover.')">Learn more</a></div></div>
-      <div class="program-card fade-up"><div class="program-img p3" style="padding:0;overflow:hidden;position:relative;"><img src="Image/edu.png" alt="Schools for Blue Earth" style="width:100%;height:100%;object-fit:fill;display:block;"><div style="position:absolute;inset:0;background:linear-gradient(135deg,rgba(6,42,71,.45) 0%,rgba(13,148,136,.3) 60%,rgba(34,211,238,.15) 100%);mix-blend-mode:multiply;"></div></div><div class="program-body"><div class="program-tag">Education</div><h3>Schools for Blue Earth</h3><p>We bring conservation into classrooms helping young people see rivers not as a resource to exploit, but a world to protect.</p><a href="javascript:void(0)" class="program-link" onclick="openProgModal('Education','Schools for Blue Earth','Image/edu.png','','#1e1b4b','We bring conservation directly into secondary school classrooms across Kwara State. Through the Schools for Blue Earth programme, students learn about aquatic ecology, the value of Nigeria\'s waterways, and their own role as future stewards of the environment. We believe that lasting conservation begins with the next generation.')">Learn more</a></div></div>
-      <div class="program-card fade-up"><div class="program-img p4" style="padding:0;overflow:hidden;position:relative;"><img src="Image/climate.png" alt="Climate &amp; Water Quality" style="width:100%;height:100%;object-fit:fill;display:block;"><div style="position:absolute;inset:0;background:linear-gradient(135deg,rgba(6,42,71,.45) 0%,rgba(13,148,136,.3) 60%,rgba(34,211,238,.15) 100%);mix-blend-mode:multiply;"></div></div><div class="program-body"><div class="program-tag">Climate</div><h3>Climate & Water Quality</h3><p>We track how rising temperatures and shifting rainfall are changing Nigeria's waterways and push for the policy responses needed to keep pace.</p><a href="javascript:void(0)" class="program-link" onclick="openProgModal('Climate','Climate &amp; Water Quality','Image/climate.png','fa-solid fa-temperature-arrow-up','#451a03','Rising temperatures, shifting rainfall patterns, and increased pollution are altering Nigeria\'s waterways in ways that threaten both biodiversity and human livelihoods. We monitor water temperature, acidity, and flow patterns across key sites, and use our findings to advocate for the policy responses needed to protect aquatic life in a changing climate.')">Learn more</a></div></div>
-      <div class="program-card fade-up"><div class="program-img p5" style="padding:0;overflow:hidden;position:relative;"><img src="Image/fishing.png" alt="Fishing Community Alliance" style="width:100%;height:100%;object-fit:fill;display:block;"><div style="position:absolute;inset:0;background:linear-gradient(135deg,rgba(6,42,71,.45) 0%,rgba(13,148,136,.3) 60%,rgba(34,211,238,.15) 100%);mix-blend-mode:multiply;"></div></div><div class="program-body"><div class="program-tag">Community</div><h3>Fishing Community Alliance</h3><p>We sit with fishing communities on the riverside, sharing practices that keep fish stocks healthy and livelihoods secure for this generation and the next.</p><a href="javascript:void(0)" class="program-link" onclick="openProgModal('Community','Fishing Community Alliance','Image/fishing.png','fa-solid fa-people-group','#0c4a6e','Artisanal fishing communities are on the frontlines of aquatic ecosystem change. We work alongside these communities to share sustainable fishing practices, explore livelihood alternatives, and build local capacity for conservation. When fishing communities thrive alongside healthy fish stocks, conservation becomes something people choose, not something imposed on them.')">Learn more</a></div></div>
+      <div class="program-card fade-up"><div class="program-img p1" style="padding:0;overflow:hidden;"><img src="Image/Bio D.jpg" alt="Aquatic Species Mapping" style="width:100%;height:100%;object-fit:fill;display:block;"></div><div class="program-body"><div class="program-tag">Biodiversity</div><h3>Aquatic Species Mapping</h3><p>Protecting aquatic biodiversity begins with knowing what species exist and where they occur. We map fish diversity across rivers, reservoirs, lagoons, and coastal waters using field surveys, DNA barcoding, and ecological assessments.</p><a href="javascript:void(0)" class="program-link" onclick="openProgModal('Biodiversity','Aquatic Species Mapping','Image/Bio D.jpg','','#0a3d62','Protecting aquatic biodiversity begins with knowing what species exist and where they occur. In Nigeria, the team has mapped fish diversity across rivers, reservoirs, lagoons, and coastal waters using field surveys, DNA barcoding, and ecological assessments. The work has revealed cryptic fish diversity, updated species inventories, and identified threatened freshwater and marine species, providing critical baseline data for conservation planning, sustainable fisheries management, and the long-term protection of Nigeria\'s aquatic ecosystems.')">Learn more</a></div></div>
+      <div class="program-card fade-up"><div class="program-img p2" style="padding:0;overflow:hidden;position:relative;"><img src="Image/restore.jpg" alt="Watershed Restoration" style="width:100%;height:100%;object-fit:fill;display:block;"><div style="position:absolute;inset:0;background:linear-gradient(135deg,rgba(6,42,71,.45) 0%,rgba(13,148,136,.3) 60%,rgba(34,211,238,.15) 100%);mix-blend-mode:multiply;"></div></div><div class="program-body"><div class="program-tag">Restoration</div><h3>Watershed Restoration</h3><p>We strive to ensure coastal waters, rivers, and wetland resources are restored through local participation, reducing and reversing anthropogenic impacts that are pushing aquatic life to the edge.</p><a href="javascript:void(0)" class="program-link" onclick="openProgModal('Restoration','Watershed Restoration','Image/restore.jpg','','#064e3b','We restore damaged rivers, wetlands, and aquatic habitats through native species planting, erosion control, and targeted pollution reduction. Degraded riverbanks lose their ability to filter water, support biodiversity, and protect communities from flooding. Our restoration work reverses this damage and gives aquatic ecosystems the chance to recover.')">Learn more</a></div></div>
+      <div class="program-card fade-up"><div class="program-img p3" style="padding:0;overflow:hidden;position:relative;"><img src="Image/edu.jpg" alt="Schools for Blue Earth" style="width:100%;height:100%;object-fit:fill;display:block;"><div style="position:absolute;inset:0;background:linear-gradient(135deg,rgba(6,42,71,.45) 0%,rgba(13,148,136,.3) 60%,rgba(34,211,238,.15) 100%);mix-blend-mode:multiply;"></div></div><div class="program-body"><div class="program-tag">Education</div><h3>Schools for Blue Earth</h3><p>We bring conservation into classrooms helping young people see rivers not as a resource to exploit, but a world to protect.</p><a href="javascript:void(0)" class="program-link" onclick="openProgModal('Education','Schools for Blue Earth','Image/edu.jpg','','#1e1b4b','We bring conservation directly into secondary school classrooms across Kwara State. Through the Schools for Blue Earth programme, students learn about aquatic ecology, the value of Nigeria\'s waterways, and their own role as future stewards of the environment. We believe that lasting conservation begins with the next generation.')">Learn more</a></div></div>
+      <div class="program-card fade-up"><div class="program-img p4" style="padding:0;overflow:hidden;position:relative;"><img src="Image/climate.jpg" alt="Climate &amp; Water Quality" style="width:100%;height:100%;object-fit:fill;display:block;"><div style="position:absolute;inset:0;background:linear-gradient(135deg,rgba(6,42,71,.45) 0%,rgba(13,148,136,.3) 60%,rgba(34,211,238,.15) 100%);mix-blend-mode:multiply;"></div></div><div class="program-body"><div class="program-tag">Climate</div><h3>Climate & Water Quality</h3><p>We track how rising temperatures and shifting rainfall are changing Nigeria's waterways and push for the policy responses needed to keep pace.</p><a href="javascript:void(0)" class="program-link" onclick="openProgModal('Climate','Climate &amp; Water Quality','Image/climate.jpg','fa-solid fa-temperature-arrow-up','#451a03','Rising temperatures, shifting rainfall patterns, and increased pollution are altering Nigeria\'s waterways in ways that threaten both biodiversity and human livelihoods. We monitor water temperature, acidity, and flow patterns across key sites, and use our findings to advocate for the policy responses needed to protect aquatic life in a changing climate.')">Learn more</a></div></div>
+      <div class="program-card fade-up"><div class="program-img p5" style="padding:0;overflow:hidden;position:relative;"><img src="Image/fishing.jpg" alt="Fishing Community Alliance" style="width:100%;height:100%;object-fit:fill;display:block;"><div style="position:absolute;inset:0;background:linear-gradient(135deg,rgba(6,42,71,.45) 0%,rgba(13,148,136,.3) 60%,rgba(34,211,238,.15) 100%);mix-blend-mode:multiply;"></div></div><div class="program-body"><div class="program-tag">Community</div><h3>Fishing Community Alliance</h3><p>We sit with fishing communities on the riverside, sharing practices that keep fish stocks healthy and livelihoods secure for this generation and the next.</p><a href="javascript:void(0)" class="program-link" onclick="openProgModal('Community','Fishing Community Alliance','Image/fishing.jpg','fa-solid fa-people-group','#0c4a6e','Artisanal fishing communities are on the frontlines of aquatic ecosystem change. We work alongside these communities to share sustainable fishing practices, explore livelihood alternatives, and build local capacity for conservation. When fishing communities thrive alongside healthy fish stocks, conservation becomes something people choose, not something imposed on them.')">Learn more</a></div></div>
       <div class="program-card fade-up"><div class="program-img p6"><i class="fa-solid fa-scale-balanced" style="font-size:52px;color:rgba(255,255,255,.85);"></i></div><div class="program-body"><div class="program-tag">Policy</div><h3>Blue Policy Advocacy</h3><p>Protecting nature in the field is only half the work. We engage legislators and regulators to build stronger legal shields for Nigeria's waterways.</p><a href="javascript:void(0)" class="program-link" onclick="openProgModal('Policy','Blue Policy Advocacy','','fa-solid fa-scale-balanced','#14532d','Field conservation alone cannot protect Nigeria\'s waterways without strong laws and their enforcement. We engage legislators, regulators, and government agencies to strengthen legal frameworks for rivers, lakes, and coastal ecosystems. Our policy briefs are grounded in field evidence, making the case for protective action at every level of government.')">Learn more</a></div></div>
     </div>
   </div>
@@ -642,15 +685,15 @@ button { cursor: pointer; font-family: inherit; border: none; outline: none; }
     <div class="text-center fade-up" style="margin-bottom:56px">
       <div class="label-tag">Our Team</div>
       <h2 class="section-title">Meet Our Team</h2>
-      <p class="section-sub">Five people. One shared commitment. We are conservationists, researchers, educators, and communicators united by a deep care for Nigeria's waters.</p>
+      <p class="section-sub">We are conservationists, researchers, educators, and communicators united by a deep care for Nigeria's waters.</p>
     </div>
     <div id="team-row" style="display:flex;gap:24px;overflow-x:auto;padding-bottom:12px;scrollbar-width:none;-ms-overflow-style:none;" onmouseenter="teamPause=true" onmouseleave="teamPause=false">
-      <div class="team-card fade-up" style="flex:0 0 260px;"><div class="team-photo tp1" style="padding:0;overflow:hidden;height:auto;aspect-ratio:1086/1448;"><img src="Image/Yinka.png" alt="Dr. Segun Olayinka Oladipo" style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block;"></div><div class="team-body"><h3>Dr. Segun Olayinka Oladipo</h3><div class="team-role">Chairman &amp; Co-Founder</div><p class="team-bio">Dr. Oladipo brings decades of experience in environmental sustainability and community development. He provides the strategic leadership and institutional direction that keeps AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE on course.</p></div></div>
-      <div class="team-card fade-up" style="flex:0 0 260px;"><div class="team-photo tp2" style="padding:0;overflow:hidden;height:auto;aspect-ratio:1086/1448;"><img src="Image/adelakun.png" alt="Dr. Kehinde Moruf Adelakun" style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block;"></div><div class="team-body"><h3>Dr. Kehinde Moruf Adelakun</h3><div class="team-role">Secretary, Co-Founder &amp; Research Lead</div><p class="team-bio">An ecologist at heart, Dr. Adelakun leads our research programmes ensuring every conservation action we take is grounded in rigorous scientific evidence.</p></div></div>
-      <div class="team-card fade-up" style="flex:0 0 260px;"><div class="team-photo tp3" style="padding:0;overflow:hidden;height:auto;aspect-ratio:1086/1448;"><img src="Image/Roselin.png" alt="Roseline Adeshike Oladipo" style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block;"></div><div class="team-body"><h3>Roseline Adeshike Oladipo</h3><div class="team-role">Programme &amp; Education Director</div><p class="team-bio">Roseline combines conservation expertise with a gift for science communication. She designs and delivers all of AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE's education and community outreach work.</p></div></div>
-      <div class="team-card fade-up" style="flex:0 0 260px;"><div class="team-photo tp4" style="padding:0;overflow:hidden;height:auto;aspect-ratio:1086/1448;"><img src="Image/olatunde main.png" alt="Olatunde Omotoso" style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block;"></div><div class="team-body"><h3>Olatunde Omotoso, PhD</h3><div class="team-role">Research Associate</div><p class="team-bio">Ecologist dedicated to wildlife conservation and biodiversity. Experienced in both field and laboratory research, and committed to advancing conservation education and public awareness.</p></div></div>
-      <div class="team-card fade-up" style="flex:0 0 260px;"><div class="team-photo" style="padding:0;overflow:hidden;height:auto;aspect-ratio:1086/1448;background:linear-gradient(135deg,#1e1b4b,#312e81);"><img src="Image/Irene.png" alt="Irene Oluwafunmilayo Aderinto" style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block;"></div><div class="team-body"><h3>Irene Oluwafunmilayo Aderinto</h3><div class="team-role">Communications Officer</div><p class="team-bio">Irene tells AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE's story to the world managing media, social platforms, and public campaigns so that conservation feels relevant and real to everyone.</p></div></div>
-      <div class="team-card fade-up" style="flex:0 0 260px;"><div class="team-photo" style="padding:0;overflow:hidden;height:auto;aspect-ratio:1086/1448;background:linear-gradient(135deg,#064e3b,#0d9488);"><img src="Image/Faith Adeshola.png" alt="Faith Success Adeshola" style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block;"></div><div class="team-body"><h3>Faith Success Adeshola</h3><div class="team-role">Community Engagement Officer</div><p class="team-bio">Faith Success Adeshola is a Research Technician and Community Engagement Officer who advances conservation through community partnerships while supporting biodiversity research, environmental sampling, ecological monitoring, and data collection for aquatic ecosystem management.</p></div></div>
+      <div class="team-card fade-up" style="flex:0 0 260px;"><div class="team-photo tp2" style="padding:0;overflow:hidden;height:auto;aspect-ratio:1086/1448;"><img src="Image/adelakun.jpg" alt="Dr. Kehinde Moruf Adelakun" style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block;"></div><div class="team-body"><h3>Dr. Kehinde Moruf Adelakun</h3><div class="team-role">Chairman &amp; Research Lead</div><p class="team-bio">An ecologist at heart, Dr. Adelakun leads our research programmes ensuring every conservation action we take is grounded in rigorous scientific evidence.</p></div></div>
+      <div class="team-card fade-up" style="flex:0 0 260px;"><div class="team-photo tp3" style="padding:0;overflow:hidden;height:auto;aspect-ratio:1086/1448;"><img src="Image/Roselin.jpg" alt="Roseline Adeshike Oladipo" style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block;"></div><div class="team-body"><h3>Roseline Adeshike Oladipo</h3><div class="team-role">Programme &amp; Education Director</div><p class="team-bio">Roseline combines conservation expertise with a gift for science communication. She designs and delivers all of AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE's education and community outreach work.</p></div></div>
+      <div class="team-card fade-up" style="flex:0 0 260px;"><div class="team-photo tp4" style="padding:0;overflow:hidden;height:auto;aspect-ratio:1086/1448;"><img src="Image/olatunde main.jpg" alt="Olatunde Omotoso" style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block;"></div><div class="team-body"><h3>Olatunde Omotoso, PhD</h3><div class="team-role">Research Associate</div><p class="team-bio">Ecologist dedicated to wildlife conservation and biodiversity. Experienced in both field and laboratory research, and committed to advancing conservation education and public awareness.</p></div></div>
+      <div class="team-card fade-up" style="flex:0 0 260px;"><div class="team-photo" style="padding:0;overflow:hidden;height:auto;aspect-ratio:1086/1448;background:linear-gradient(135deg,#064e3b,#0d9488);"><img src="Image/Faith Adeshola.jpg" alt="Faith Success Adeshola" style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block;"></div><div class="team-body"><h3>Faith Success Adeshola</h3><div class="team-role">Community Engagement Officer</div><p class="team-bio">Faith Success Adeshola is a Research Technician and Community Engagement Officer who advances conservation through community partnerships while supporting biodiversity research, environmental sampling, ecological monitoring, and data collection for aquatic ecosystem management.</p></div></div>
+      <div class="team-card fade-up" style="flex:0 0 260px;"><div class="team-photo" style="padding:0;overflow:hidden;height:auto;aspect-ratio:1086/1448;background:linear-gradient(135deg,#1e1b4b,#312e81);"><img src="Image/Irene.jpg" alt="Irene Oluwafunmilayo Aderinto" style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block;"></div><div class="team-body"><h3>Irene Oluwafunmilayo Aderinto</h3><div class="team-role">Communications Officer</div><p class="team-bio">Irene tells AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE's story to the world managing media, social platforms, and public campaigns so that conservation feels relevant and real to everyone.</p></div></div>
+      <div class="team-card fade-up" style="flex:0 0 260px;"><div class="team-photo" style="padding:0;overflow:hidden;height:auto;aspect-ratio:1086/1448;background:linear-gradient(135deg,#0c4a6e,#0284c7);"><img src="Image/ifeanyi.jpg" alt="Ifeanyi Christopher Nneji" style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block;"></div><div class="team-body"><h3>Ifeanyi Christopher Nneji, PhD</h3><div class="team-role">Marine Biologist &amp; Research Associate</div><p class="team-bio">Marine biologist with a strong background in aquatic ecology, molecular biology, and biodiversity research. Experienced in designing and conducting field surveys, molecular laboratory analyses, and interdisciplinary research projects. Dedicated to producing high-quality scientific research that supports ecosystem conservation, sustainable resource management, and environmental policy.</p></div></div>
     </div>
 
   </div>
@@ -659,7 +702,7 @@ button { cursor: pointer; font-family: inherit; border: none; outline: none; }
 
 <!-- NEWS & EVENTS -->
 <section id="news-events" class="page-section" style="background:var(--deep);padding:88px 0;position:relative;overflow:hidden;">
-  <video autoplay muted loop playsinline style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;filter:brightness(0.38) saturate(1.3);transform:translateZ(0);">
+  <video autoplay muted loop playsinline preload="none" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;filter:brightness(0.38) saturate(1.3);transform:translateZ(0);">
     <source src="Image/BLEND 4.mp4" type="video/mp4">
   </video>
   <div style="position:absolute;inset:0;z-index:1;background:linear-gradient(160deg,rgba(4,18,38,.82) 0%,rgba(6,42,71,.72) 55%,rgba(6,55,68,.68) 100%);"></div>
@@ -672,7 +715,7 @@ button { cursor: pointer; font-family: inherit; border: none; outline: none; }
       </div>
       <a href="javascript:void(0)" class="btn fade-up" style="background:rgba(255,255,255,.07);color:rgba(255,255,255,.85);border:1px solid rgba(255,255,255,.15);padding:12px 28px;font-size:14px;backdrop-filter:blur(6px);">View All News</a>
     </div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start;">
+    <div class="news-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start;">
       <!-- News -->
       <div class="fade-up" style="border-radius:20px;overflow:hidden;border:1px solid rgba(255,255,255,.08);backdrop-filter:blur(8px);">
         <div style="padding:26px 30px;background:rgba(255,255,255,.04);border-bottom:1px solid rgba(255,255,255,.07);cursor:pointer;transition:.25s;" onmouseover="this.style.background='rgba(255,255,255,.09)'" onmouseout="this.style.background='rgba(255,255,255,.04)'">
@@ -728,24 +771,25 @@ button { cursor: pointer; font-family: inherit; border: none; outline: none; }
 
 <!-- GET INVOLVED
 </div> (Donate + Volunteer merged) -->
-<section id="get-involved" class="page-section" style="position:relative;overflow:hidden;padding:72px 0;">
-  <video autoplay muted loop playsinline style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;filter:brightness(0.35) saturate(1.2);transform:translateZ(0);">
+<section id="get-involved" class="page-section" style="position:relative;overflow-x:hidden;min-height:100vh;display:flex;flex-direction:column;padding-top:110px;">
+  <video autoplay muted loop playsinline preload="none" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;filter:brightness(0.35) saturate(1.2);transform:translateZ(0);">
     <source src="Image/BLEND 2.mp4" type="video/mp4">
   </video>
   <div style="position:absolute;inset:0;z-index:1;background:linear-gradient(135deg,rgba(4,20,40,.85) 0%,rgba(6,42,71,.78) 50%,rgba(8,60,80,.72) 100%);"></div>
-  <div class="container" style="position:relative;z-index:2;">
+  <div class="container" style="position:relative;z-index:2;flex:1;padding-bottom:60px;">
     <div class="text-center fade-up" style="margin-bottom:32px;">
       <div class="label-tag" style="color:var(--aqua);background:rgba(34,211,238,.15)">Get Involved</div>
       <h2 class="section-title" style="color:#fff;">This Is Where You Come In</h2>
-      <p class="section-sub" style="color:rgba(255,255,255,.7);">Whether you give ₦1,000, $1 or give your time, you become part of something bigger than all of us.</p>
       <div class="involve-tabs" style="margin:20px auto 0;">
-        <button class="involve-tab active" onclick="switchTab('donate')">💙 Donate</button>
-        <button class="involve-tab" onclick="switchTab('volunteer')">🌿 Volunteer</button>
+        <!-- DONATE TAB — hidden for now, kept for future use
+        <button class="involve-tab" onclick="switchTab('donate')">💙 Donate</button>
+        -->
+        <button class="involve-tab active" onclick="switchTab('volunteer')">🌿 Volunteer</button>
       </div>
     </div>
-    <!-- DONATE PANEL -->
-    <div class="involve-panel active" id="panel-donate">
-      <div class="donate-inner" style="gap:48px;max-width:900px;margin:0 auto;">
+    <!-- DONATE PANEL — hidden for now, kept for future use
+    <div class="involve-panel" id="panel-donate">
+      <div class="donate-inner" style="gap:48px;max-width:900px;margin:0 auto;align-items:start;">
         <div class="donate-text fade-up">
           <h3 class="section-title" style="color:#fff;font-size:28px;">Your Giving Goes Straight to the Field</h3>
           <p class="section-sub" style="color:rgba(255,255,255,.7);">We keep our overheads lean so your support reaches the rivers, the schools, and the communities that need it most.</p>
@@ -780,9 +824,10 @@ button { cursor: pointer; font-family: inherit; border: none; outline: none; }
         </div>
       </div>
     </div>
+    --> <!-- end DONATE PANEL -->
     <!-- VOLUNTEER PANEL -->
-    <div class="involve-panel" id="panel-volunteer">
-      <div class="donate-inner" style="gap:48px;max-width:900px;margin:0 auto;">
+    <div class="involve-panel active" id="panel-volunteer">
+      <div class="donate-inner" style="gap:48px;max-width:900px;margin:0 auto;align-items:start;">
         <div class="fade-up">
           <h3 class="section-title" style="color:#fff;font-size:28px;">Lend Us Your Skills</h3>
           <p class="section-sub" style="color:rgba(255,255,255,.7);">You do not have to be a scientist to help. If you care about Nigeria's natural world, there is meaningful, real work for you here.</p>
@@ -823,8 +868,10 @@ button { cursor: pointer; font-family: inherit; border: none; outline: none; }
         <img src="Image/s1.jpg" alt="Sponsor" class="sponsor-logo">
         <img src="Image/s2.jpg" alt="Sponsor" class="sponsor-logo">
         <img src="Image/s3.jpg" alt="Sponsor" class="sponsor-logo">
-        <img src="Image/s4.jpg" alt="Sponsor" class="sponsor-logo">
         <img src="Image/s5.jpg" alt="Sponsor" class="sponsor-logo">
+        <img src="Image/s6.jpg" alt="Sponsor" class="sponsor-logo">
+        <img src="Image/1wild.jpg" alt="Sponsor" class="sponsor-logo">
+        <img src="Image/Indianapolis.jpg" alt="Sponsor" class="sponsor-logo">
       </div>
     </div>
   </div>
@@ -857,7 +904,7 @@ button { cursor: pointer; font-family: inherit; border: none; outline: none; }
         <div class="social-links" style="margin-bottom:24px;">
           <a href="https://x.com/atesinitiative" target="_blank" class="social-link"><i class="fa-brands fa-x-twitter"></i></a>
           <a href="https://www.instagram.com/atesinitiative/" target="_blank" class="social-link"><i class="fa-brands fa-instagram"></i></a>
-          <a href="#" class="social-link"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="https://www.facebook.com/Savenigerianmarineresources" target="_blank" class="social-link"><i class="fa-brands fa-facebook-f"></i></a>
           <a href="#" class="social-link"><i class="fa-brands fa-linkedin-in"></i></a>
         </div>
         <div style="border-top:1px solid #e8eef4;padding-top:20px;">
@@ -912,33 +959,33 @@ button { cursor: pointer; font-family: inherit; border: none; outline: none; }
         <button class="gf-btn" onclick="filterGallery('picture',this)">Picture</button>
       </div>
       <div class="gallery-grid" id="gallery-grid">
-        <div class="gallery-item" data-cat="picture" onclick="openLightbox('Image/gallery/1.png','AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE')"><img src="Image/gallery/1.png" alt="Gallery"><div class="gallery-item-overlay"><span>AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE</span></div></div>
-        <div class="gallery-item" data-cat="picture" onclick="openLightbox('Image/gallery/2.png','AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE')"><img src="Image/gallery/2.png" alt="Gallery"><div class="gallery-item-overlay"><span>AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE</span></div></div>
-        <div class="gallery-item" data-cat="picture" onclick="openLightbox('Image/gallery/3.png','AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE')"><img src="Image/gallery/3.png" alt="Gallery"><div class="gallery-item-overlay"><span>AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE</span></div></div>
-        <div class="gallery-item" data-cat="picture" onclick="openLightbox('Image/gallery/4.png','AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE')"><img src="Image/gallery/4.png" alt="Gallery"><div class="gallery-item-overlay"><span>AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE</span></div></div>
-        <div class="gallery-item" data-cat="picture" onclick="openLightbox('Image/gallery/5.png','AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE')"><img src="Image/gallery/5.png" alt="Gallery"><div class="gallery-item-overlay"><span>AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE</span></div></div>
-        <div class="gallery-item" data-cat="picture" onclick="openLightbox('Image/gallery/6.png','AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE')"><img src="Image/gallery/6.png" alt="Gallery"><div class="gallery-item-overlay"><span>AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE</span></div></div>
-        <div class="gallery-item" data-cat="picture" onclick="openLightbox('Image/gallery/7.png','AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE')"><img src="Image/gallery/7.png" alt="Gallery"><div class="gallery-item-overlay"><span>AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE</span></div></div>
-        <div class="gallery-item" data-cat="picture" onclick="openLightbox('Image/gallery/8.png','AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE')"><img src="Image/gallery/8.png" alt="Gallery"><div class="gallery-item-overlay"><span>AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE</span></div></div>
-        <div class="gallery-item" data-cat="picture" onclick="openLightbox('Image/gallery/10.png','AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE')"><img src="Image/gallery/10.png" alt="Gallery"><div class="gallery-item-overlay"><span>AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE</span></div></div>
-        <div class="gallery-item" data-cat="picture" onclick="openLightbox('Image/gallery/11.png','AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE')"><img src="Image/gallery/11.png" alt="Gallery"><div class="gallery-item-overlay"><span>AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE</span></div></div>
-        <div class="gallery-item" data-cat="picture" onclick="openLightbox('Image/gallery/12.png','AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE')"><img src="Image/gallery/12.png" alt="Gallery"><div class="gallery-item-overlay"><span>AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE</span></div></div>
-        <div class="gallery-item" data-cat="picture" onclick="openLightbox('Image/gallery/13.png','AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE')"><img src="Image/gallery/13.png" alt="Gallery"><div class="gallery-item-overlay"><span>AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE</span></div></div>
-        <div class="gallery-item" data-cat="picture" onclick="openLightbox('Image/gallery/14.png','AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE')"><img src="Image/gallery/14.png" alt="Gallery"><div class="gallery-item-overlay"><span>AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE</span></div></div>
-        <div class="gallery-item" data-cat="picture" onclick="openLightbox('Image/gallery/15.png','AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE')"><img src="Image/gallery/15.png" alt="Gallery"><div class="gallery-item-overlay"><span>AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE</span></div></div>
-        <div class="gallery-item" data-cat="picture" onclick="openLightbox('Image/gallery/16.png','AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE')"><img src="Image/gallery/16.png" alt="Gallery"><div class="gallery-item-overlay"><span>AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE</span></div></div>
-        <div class="gallery-item" data-cat="picture" onclick="openLightbox('Image/gallery/17.png','AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE')"><img src="Image/gallery/17.png" alt="Gallery"><div class="gallery-item-overlay"><span>AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE</span></div></div>
-        <div class="gallery-item" data-cat="picture" onclick="openLightbox('Image/gallery/18.png','AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE')"><img src="Image/gallery/18.png" alt="Gallery"><div class="gallery-item-overlay"><span>AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE</span></div></div>
-        <div class="gallery-item" data-cat="picture" onclick="openLightbox('Image/gallery/19.png','AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE')"><img src="Image/gallery/19.png" alt="Gallery"><div class="gallery-item-overlay"><span>AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE</span></div></div>
-        <div class="gallery-item" data-cat="picture" onclick="openLightbox('Image/gallery/20.png','AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE')"><img src="Image/gallery/20.png" alt="Gallery"><div class="gallery-item-overlay"><span>AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE</span></div></div>
-        <div class="gallery-item" data-cat="picture" onclick="openLightbox('Image/gallery/21.png','AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE')"><img src="Image/gallery/21.png" alt="Gallery"><div class="gallery-item-overlay"><span>AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE</span></div></div>
-        <div class="gallery-item" data-cat="picture" onclick="openLightbox('Image/gallery/22.png','AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE')"><img src="Image/gallery/22.png" alt="Gallery"><div class="gallery-item-overlay"><span>AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE</span></div></div>
-        <div class="gallery-item" data-cat="picture" onclick="openLightbox('Image/gallery/23.png','AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE')"><img src="Image/gallery/23.png" alt="Gallery"><div class="gallery-item-overlay"><span>AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE</span></div></div>
-        <div class="gallery-item" data-cat="picture" onclick="openLightbox('Image/gallery/24.png','AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE')"><img src="Image/gallery/24.png" alt="Gallery"><div class="gallery-item-overlay"><span>AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE</span></div></div>
-        <div class="gallery-item" data-cat="picture" onclick="openLightbox('Image/gallery/25.png','AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE')"><img src="Image/gallery/25.png" alt="Gallery"><div class="gallery-item-overlay"><span>AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE</span></div></div>
-        <div class="gallery-item" data-cat="picture" onclick="openLightbox('Image/gallery/26.png','AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE')"><img src="Image/gallery/26.png" alt="Gallery"><div class="gallery-item-overlay"><span>AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE</span></div></div>
-        <div class="gallery-item" data-cat="picture" onclick="openLightbox('Image/gallery/27.png','AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE')"><img src="Image/gallery/27.png" alt="Gallery"><div class="gallery-item-overlay"><span>AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE</span></div></div>
-        <div class="gallery-item" data-cat="picture" onclick="openLightbox('Image/gallery/28.png','AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE')"><img src="Image/gallery/28.png" alt="Gallery"><div class="gallery-item-overlay"><span>AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE</span></div></div>
+        <div class="gallery-item" data-cat="picture" onclick="openLightbox('Image/Gallery/1.jpg','AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE')"><img src="Image/Gallery/1.jpg" alt="Gallery" loading="lazy"><div class="gallery-item-overlay"><span>AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE</span></div></div>
+        <div class="gallery-item" data-cat="picture" onclick="openLightbox('Image/Gallery/2.jpg','AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE')"><img src="Image/Gallery/2.jpg" alt="Gallery" loading="lazy"><div class="gallery-item-overlay"><span>AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE</span></div></div>
+        <div class="gallery-item" data-cat="picture" onclick="openLightbox('Image/Gallery/3.jpg','AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE')"><img src="Image/Gallery/3.jpg" alt="Gallery" loading="lazy"><div class="gallery-item-overlay"><span>AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE</span></div></div>
+        <div class="gallery-item" data-cat="picture" onclick="openLightbox('Image/Gallery/4.jpg','AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE')"><img src="Image/Gallery/4.jpg" alt="Gallery" loading="lazy"><div class="gallery-item-overlay"><span>AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE</span></div></div>
+        <div class="gallery-item" data-cat="picture" onclick="openLightbox('Image/Gallery/5.jpg','AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE')"><img src="Image/Gallery/5.jpg" alt="Gallery" loading="lazy"><div class="gallery-item-overlay"><span>AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE</span></div></div>
+        <div class="gallery-item" data-cat="picture" onclick="openLightbox('Image/Gallery/6.jpg','AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE')"><img src="Image/Gallery/6.jpg" alt="Gallery" loading="lazy"><div class="gallery-item-overlay"><span>AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE</span></div></div>
+        <div class="gallery-item" data-cat="picture" onclick="openLightbox('Image/Gallery/7.jpg','AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE')"><img src="Image/Gallery/7.jpg" alt="Gallery" loading="lazy"><div class="gallery-item-overlay"><span>AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE</span></div></div>
+        <div class="gallery-item" data-cat="picture" onclick="openLightbox('Image/Gallery/8.jpg','AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE')"><img src="Image/Gallery/8.jpg" alt="Gallery" loading="lazy"><div class="gallery-item-overlay"><span>AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE</span></div></div>
+        <div class="gallery-item" data-cat="picture" onclick="openLightbox('Image/Gallery/10.jpg','AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE')"><img src="Image/Gallery/10.jpg" alt="Gallery" loading="lazy"><div class="gallery-item-overlay"><span>AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE</span></div></div>
+        <div class="gallery-item" data-cat="picture" onclick="openLightbox('Image/Gallery/11.jpg','AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE')"><img src="Image/Gallery/11.jpg" alt="Gallery" loading="lazy"><div class="gallery-item-overlay"><span>AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE</span></div></div>
+        <div class="gallery-item" data-cat="picture" onclick="openLightbox('Image/Gallery/12.jpg','AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE')"><img src="Image/Gallery/12.jpg" alt="Gallery" loading="lazy"><div class="gallery-item-overlay"><span>AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE</span></div></div>
+        <div class="gallery-item" data-cat="picture" onclick="openLightbox('Image/Gallery/13.jpg','AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE')"><img src="Image/Gallery/13.jpg" alt="Gallery" loading="lazy"><div class="gallery-item-overlay"><span>AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE</span></div></div>
+        <div class="gallery-item" data-cat="picture" onclick="openLightbox('Image/Gallery/14.jpg','AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE')"><img src="Image/Gallery/14.jpg" alt="Gallery" loading="lazy"><div class="gallery-item-overlay"><span>AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE</span></div></div>
+        <div class="gallery-item" data-cat="picture" onclick="openLightbox('Image/Gallery/15.jpg','AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE')"><img src="Image/Gallery/15.jpg" alt="Gallery" loading="lazy"><div class="gallery-item-overlay"><span>AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE</span></div></div>
+        <div class="gallery-item" data-cat="picture" onclick="openLightbox('Image/Gallery/16.jpg','AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE')"><img src="Image/Gallery/16.jpg" alt="Gallery" loading="lazy"><div class="gallery-item-overlay"><span>AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE</span></div></div>
+        <div class="gallery-item" data-cat="picture" onclick="openLightbox('Image/Gallery/17.jpg','AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE')"><img src="Image/Gallery/17.jpg" alt="Gallery" loading="lazy"><div class="gallery-item-overlay"><span>AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE</span></div></div>
+        <div class="gallery-item" data-cat="picture" onclick="openLightbox('Image/Gallery/18.jpg','AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE')"><img src="Image/Gallery/18.jpg" alt="Gallery" loading="lazy"><div class="gallery-item-overlay"><span>AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE</span></div></div>
+        <div class="gallery-item" data-cat="picture" onclick="openLightbox('Image/Gallery/19.jpg','AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE')"><img src="Image/Gallery/19.jpg" alt="Gallery" loading="lazy"><div class="gallery-item-overlay"><span>AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE</span></div></div>
+        <div class="gallery-item" data-cat="picture" onclick="openLightbox('Image/Gallery/20.jpg','AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE')"><img src="Image/Gallery/20.jpg" alt="Gallery" loading="lazy"><div class="gallery-item-overlay"><span>AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE</span></div></div>
+        <div class="gallery-item" data-cat="picture" onclick="openLightbox('Image/Gallery/21.jpg','AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE')"><img src="Image/Gallery/21.jpg" alt="Gallery" loading="lazy"><div class="gallery-item-overlay"><span>AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE</span></div></div>
+        <div class="gallery-item" data-cat="picture" onclick="openLightbox('Image/Gallery/22.jpg','AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE')"><img src="Image/Gallery/22.jpg" alt="Gallery" loading="lazy"><div class="gallery-item-overlay"><span>AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE</span></div></div>
+        <div class="gallery-item" data-cat="picture" onclick="openLightbox('Image/Gallery/23.jpg','AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE')"><img src="Image/Gallery/23.jpg" alt="Gallery" loading="lazy"><div class="gallery-item-overlay"><span>AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE</span></div></div>
+        <div class="gallery-item" data-cat="picture" onclick="openLightbox('Image/Gallery/24.jpg','AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE')"><img src="Image/Gallery/24.jpg" alt="Gallery" loading="lazy"><div class="gallery-item-overlay"><span>AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE</span></div></div>
+        <div class="gallery-item" data-cat="picture" onclick="openLightbox('Image/Gallery/25.jpg','AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE')"><img src="Image/Gallery/25.jpg" alt="Gallery" loading="lazy"><div class="gallery-item-overlay"><span>AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE</span></div></div>
+        <div class="gallery-item" data-cat="picture" onclick="openLightbox('Image/Gallery/26.jpg','AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE')"><img src="Image/Gallery/26.jpg" alt="Gallery" loading="lazy"><div class="gallery-item-overlay"><span>AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE</span></div></div>
+        <div class="gallery-item" data-cat="picture" onclick="openLightbox('Image/Gallery/27.jpg','AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE')"><img src="Image/Gallery/27.jpg" alt="Gallery" loading="lazy"><div class="gallery-item-overlay"><span>AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE</span></div></div>
+        <div class="gallery-item" data-cat="picture" onclick="openLightbox('Image/Gallery/28.jpg','AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE')"><img src="Image/Gallery/28.jpg" alt="Gallery" loading="lazy"><div class="gallery-item-overlay"><span>AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE</span></div></div>
         <div class="gallery-item gallery-item-video" data-cat="video" onclick="openLightbox('Image/Gallery/vdo 1.mp4','AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE')"><div class="play-icon"><i class="fa-solid fa-play"></i></div><div class="gallery-item-overlay"><span>AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE</span></div></div>
       </div>
     </div>
@@ -964,14 +1011,14 @@ button { cursor: pointer; font-family: inherit; border: none; outline: none; }
       <div class="footer-brand">
         <div style="display:flex;align-items:center;gap:6px;">
           <a href="#" class="nav-logo" style="display:inline-block;flex-shrink:0;background:rgba(255,255,255,0.92);border-radius:14px;padding:6px 10px;box-shadow:0 4px 16px rgba(0,0,0,0.3);">
-            <img src="Image/Ates bold.png" alt="AQUALIFE Logo" style="height:70px;width:auto;object-fit:contain;display:block;">
+            <img src="Image/reworked logo.png" alt="AQUALIFE Logo" style="height:70px;width:auto;object-fit:contain;display:block;">
           </a>
           <p style="margin:0;">Protecting aquatic biodiversity and ecosystems through research, conservation, education, and advocacy across Nigeria and West Africa.</p>
         </div>
         <div class="footer-social" style="margin-top:12px">
           <a href="https://x.com/atesinitiative" target="_blank"><i class="fa-brands fa-x-twitter"></i></a>
           <a href="https://www.instagram.com/atesinitiative/" target="_blank"><i class="fa-brands fa-instagram"></i></a>
-          <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="https://www.facebook.com/Savenigerianmarineresources" target="_blank"><i class="fa-brands fa-facebook-f"></i></a>
           <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
         </div>
       </div>
@@ -1161,6 +1208,13 @@ function showPage(name) {
     }
   });
   window.scrollTo({top:0,behavior:'smooth'});
+  // Ensure fade-up elements in newly shown sections become visible
+  setTimeout(function(){
+    (PAGE_MAP[name]||['hero','stats']).forEach(function(id){
+      var el = document.getElementById(id);
+      if(el){ el.querySelectorAll('.fade-up').forEach(function(f){ f.classList.add('visible'); }); }
+    });
+  }, 120);
 }
 
 // Init on load
