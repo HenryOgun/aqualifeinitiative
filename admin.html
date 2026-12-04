@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ATES — Content Manager</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0;}
+    :root{
+      --bg:#020c1b;
+      --surface:#041628;
+      --panel:#061f38;
+      --card:rgba(255,255,255,.04);
+      --card-hover:rgba(255,255,255,.07);
+      --border:rgba(255,255,255,.08);
+      --border2:rgba(255,255,255,.13);
+      --teal:#0d9488;
+      --aqua:#22d3ee;
+      --aqua-soft:rgba(34,211,238,.12);
+      --indigo:#6366f1;
+      --indigo-soft:rgba(99,102,241,.12);
+      --amber:#f59e0b;
+      --amber-soft:rgba(245,158,11,.12);
+      --rose:#f43f5e;
+      --rose-soft:rgba(244,63,94,.12);
+      --green:#10b981;
+      --green-soft:rgba(16,185,129,.12);
+      --txt:#e2f4fb;
+      --txt2:rgba(255,255,255,.55);
+      --txt3:rgba(255,255,255,.3);
+      --sidebar-w:240px;
+      --header-h:64px;
+    }
+    html,body{height:100%;background:var(--bg);color:var(--txt);font-family:'Inter',system-ui,sans-serif;font-size:14px;-webkit-font-smoothing:antialiased;}
+
+    /* ===================== LOGIN ===================== */
+    #login-screen{
+      display:flex;align-items:center;justify-content:center;
+      min-height:100vh;padding:24px;position:relative;overflow:hidden;
+    }
+    .login-bg{
+      position:absolute;inset:0;
+      background:radial-gradient(ellipse 80% 60% at 50% -10%,rgba(13,148,136,.18) 0%,transparent 70%),
+                 radial-gradient(ellipse 60% 40% at 85% 90%,rgba(34,211,238,.08) 0%,transparent 60%),
+                 linear-gradient(160deg,#020c1b 0%,#031526 50%,#041e36 100%);
+    }
+    .login-wrap{
+      position:relative;z-index:1;width:100%;max-width:400px;
+    }
+    .login-logo-row{
+      display:flex;align-items:center;gap:12px;justify-content:center;margin-bottom:36px;
+    }
+    .login-logo-icon{
+      width:44px;height:44px;border-radius:12px;
+      background:linear-gradient(135deg,var(--teal),var(--aqua));
+      display:flex;align-items:center;justify-content:center;
+      font-size:18px;font-weight:900;color:#020c1b;letter-spacing:-1px;
+      flex-shrink:0;
+    }
+    .login-logo-text{
+      font-size:20px;font-weight:800;color:#fff;letter-spacing:-.5px;
+    }
+    .login-logo-sub{font-size:11px;font-weight:600;color:var(--txt2);letter-spacing:.5px;margin-top:1px;}
+    .login-card{
+      background:rgba(255,255,255,.04);
+      border:1px solid var(--border2);
+      border-radius:20px;padding:36px;
+      backdrop-filter:blur(16px);
+    }
+    .login-card h2{font-size:22px;font-weight:800;color:#fff;margin-bottom:6px;letter-spacing:-.3px;}
+    .login-card p{font-size:13px;color:var(--txt2);margin-bottom:28px;line-height:1.6;}
+    .input-wrap{position:relative;margin-bottom:14px;}
+    .input-wrap label{
+      display:block;font-size:11px;font-weight:700;color:var(--txt3);
+      letter-spacing:1px;text-transform:uppercase;margin-bottom:7px;
+    }
+    .input-wrap input{
+      width:100%;padding:13px 16px;border-radius:12px;
+      border:1px solid var(--border2);
+      background:rgba(255,255,255,.05);
+      color:#fff;font-size:15px;font-family:'Inter',sans-serif;
+      outline:none;transition:.2s;letter-spacing:2px;
+    }
+    .input-wrap input:focus{border-color:var(--aqua);background:rgba(34,211,238,.04);}
+    .input-wrap input::placeholder{letter-spacing:.5px;color:var(--txt3);}
+    .btn-signin{
+      width:100%;padding:14px;border-radius:12px;border:none;cursor:pointer;
+      background:linear-gradient(135deg,var(--teal) 0%,var(--aqua) 100%);
+      color:#020c1b;font-size:14px;font-weight:800;font-family:'Inter',sans-serif;
+      letter-spacing:.5px;transition:.2s;margin-top:4px;
+      box-shadow:0 4px 20px rgba(34,211,238,.2);
+    }
+    .btn-signin:hover{transform:translateY(-1px);box-shadow:0 6px 24px rgba(34,211,238,.3);}
+    .btn-signin:active{transform:translateY(0);}
+    .login-err{
+      display:none;margin-top:14px;padding:11px 14px;border-radius:10px;
+      background:rgba(244,63,94,.1);border:1px solid rgba(244,63,94,.2);
+      color:#fb7185;font-size:13px;font-weight:600;text-align:center;
+    }
+
+    /* ===================== APP SHELL ===================== */
+    #app{display:none;height:100vh;overflow:hidden;}
+
+    /* ----- SIDEBAR ----- */
+    .sidebar{
+      position:fixed;left:0;top:0;bottom:0;width:var(--sidebar-w);
+      background:var(--surface);border-right:1px solid var(--border);
+      display:flex;flex-direction:column;z-index:200;
+      transition:transform .25s cubic-bezier(.4,0,.2,1);
+    }
+    .sidebar-logo{
+      display:flex;align-items:center;gap:11px;padding:0 20px;height:var(--header-h);
+      border-bottom:1px solid var(--border);flex-shrink:0;
+    }
+    .sidebar-logo-icon{
+      width:32px;height:32px;border-radius:9px;
+      background:linear-gradient(135deg,var(--teal),var(--aqua));
+      display:flex;align-items:center;justify-content:center;
+      font-size:13px;font-weight:900;color:#020c1b;flex-shrink:0;
+    }
+    .sidebar-logo-name{font-size:15px;font-weight:800;color:#fff;letter-spacing:-.3px;}
+    .sidebar-logo-ver{font-size:10px;color:var(--txt3);font-weight:500;margin-top:1px;}
+
+    .sidebar-section{
+      padding:20px 12px 8px;font-size:10px;font-weight:700;
+      color:var(--txt3);letter-spacing:1.5px;text-transform:uppercase;
+    }
+    .nav-item{
+      display:flex;align-items:center;gap:11px;padding:11px 12px;
+      border-radius:10px;cursor:pointer;margin:1px 0;
+      color:var(--txt2);font-weight:600;font-size:13.5px;
+      transition:.15s;user-select:none;
+    }
+    .nav-item:hover{background:var(--card-hover);color:#fff;}
+    .nav-item.active{background:var(--aqua-soft);color:var(--aqua);}
+    .nav-icon{
+      width:32px;height:32px;border-radius:8px;display:flex;align-items:center;
+      justify-content:center;font-size:15px;flex-shrink:0;
+      background:rgba(255,255,255,.05);transition:.15s;
+    }
+    .nav-item.active .nav-icon{background:rgba(34,211,238,.15);}
+    .nav-badge{
+      margin-left:auto;min-width:20px;height:20px;border-radius:10px;
+      background:rgba(255,255,255,.08);color:var(--txt2);
+      font-size:11px;font-weight:700;display:flex;align-items:center;
+      justify-content:center;padding:0 6px;
+    }
+    .nav-item.active .nav-badge{background:rgba(34,211,238,.18);color:var(--aqua);}
+
+    .sidebar-bottom{
+      margin-top:auto;border-top:1px solid var(--border);padding:14px 12px;
+    }
+    .btn-logout{
+      display:flex;align-items:center;gap:10px;padding:11px 12px;
+      border-radius:10px;cursor:pointer;color:var(--txt2);
+      font-weight:600;font-size:13px;transition:.15s;width:100%;
+      background:none;border:none;font-family:'Inter',sans-serif;
+    }
+    .btn-logout:hover{background:rgba(244,63,94,.08);color:var(--rose);}
+
+    /* ----- MAIN ----- */
+    .main{
+      margin-left:var(--sidebar-w);height:100vh;overflow-y:auto;
+      background:var(--bg);display:flex;flex-direction:column;
+    }
+    .topbar{
+      height:var(--header-h);border-bottom:1px solid var(--border);
+      padding:0 28px;display:flex;align-items:center;gap:16px;
+      background:var(--bg);position:sticky;top:0;z-index:100;
+      flex-shrink:0;
+    }
+    .topbar-title{font-size:16px;font-weight:700;color:#fff;letter-spacing:-.3px;}
+    .topbar-sub{font-size:12px;color:var(--txt3);font-weight:500;margin-top:1px;}
+    .topbar-right{margin-left:auto;display:flex;align-items:center;gap:10px;}
+    .topbar-user{
+      display:flex;align-items:center;gap:9px;padding:7px 13px;
+      border-radius:10px;background:var(--card);border:1px solid var(--border);
+    }
+    .topbar-avatar{
+      width:28px;height:28px;border-radius:8px;
+      background:linear-gradient(135deg,var(--teal),var(--aqua));
+      display:flex;align-items:center;justify-content:center;
+      font-size:11px;font-weight:800;color:#020c1b;
+    }
+    .topbar-uname{font-size:13px;font-weight:600;color:#fff;}
+
+    /* ----- PAGE CONTENT ----- */
+    .page-content{padding:28px;max-width:960px;}
+    .page-head{margin-bottom:28px;}
+    .page-head h1{font-size:22px;font-weight:800;color:#fff;letter-spacing:-.5px;margin-bottom:4px;}
+    .page-head p{font-size:13px;color:var(--txt2);line-height:1.6;}
+
+    /* ----- STAT CARDS ----- */
+    .stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:28px;}
+    .stat-card{
+      background:var(--card);border:1px solid var(--border);border-radius:14px;
+      padding:20px;display:flex;align-items:center;gap:14px;
+      transition:.2s;
+    }
+    .stat-icon{
+      width:44px;height:44px;border-radius:12px;display:flex;align-items:center;
+      justify-content:center;font-size:20px;flex-shrink:0;
+    }
+    .stat-num{font-size:26px;font-weight:800;color:#fff;letter-spacing:-1px;line-height:1;}
+    .stat-label{font-size:12px;color:var(--txt2);font-weight:500;margin-top:3px;}
+
+    /* ----- FORM SECTION ----- */
+    .form-section{
+      background:var(--card);border:1px solid var(--border);
+      border-radius:16px;padding:0;margin-bottom:24px;overflow:hidden;
+    }
+    .form-section-head{
+      display:flex;align-items:center;gap:12px;padding:18px 22px;
+      border-bottom:1px solid var(--border);
+    }
+    .form-section-icon{
+      width:34px;height:34px;border-radius:9px;display:flex;align-items:center;
+      justify-content:center;font-size:15px;background:var(--aqua-soft);
+    }
+    .form-section-head h3{font-size:14px;font-weight:700;color:#fff;letter-spacing:-.2px;}
+    .form-section-head p{font-size:12px;color:var(--txt2);margin-top:2px;}
+    .form-body{padding:22px;}
+    .form-grid{display:grid;gap:14px;}
+    .form-grid.cols-2{grid-template-columns:1fr 1fr;}
+    .form-grid.cols-3{grid-template-columns:1fr 1fr 1fr;}
+    .field label{
+      display:block;font-size:11px;font-weight:700;color:var(--txt3);
+      letter-spacing:.8px;text-transform:uppercase;margin-bottom:7px;
+    }
+    .field input,.field select,.field textarea{
+      width:100%;padding:11px 14px;border-radius:10px;
+      border:1px solid var(--border2);
+      background:rgba(255,255,255,.04);
+      color:#fff;font-size:13.5px;font-family:'Inter',sans-serif;
+      outline:none;transition:.18s;
+    }
+    .field input:focus,.field select:focus,.field textarea:focus{
+      border-color:rgba(34,211,238,.5);
+      background:rgba(34,211,238,.03);
+      box-shadow:0 0 0 3px rgba(34,211,238,.07);
+    }
+    .field select option{background:#041628;color:#fff;}
+    .field textarea{min-height:80px;resize:vertical;line-height:1.6;}
+    .form-actions{
+      padding:14px 22px;border-top:1px solid var(--border);
+      display:flex;align-items:center;gap:10px;
+    }
+    .btn-primary{
+      padding:10px 22px;border-radius:10px;border:none;cursor:pointer;
+      background:linear-gradient(135deg,var(--teal),#1ab8c8);
+      color:#fff;font-size:13px;font-weight:700;font-family:'Inter',sans-serif;
+      letter-spacing:.3px;transition:.18s;
+      box-shadow:0 2px 12px rgba(13,148,136,.25);
+    }
+    .btn-primary:hover{box-shadow:0 4px 16px rgba(13,148,136,.4);transform:translateY(-1px);}
+    .btn-primary:active{transform:none;}
+    .btn-ghost{
+      padding:10px 18px;border-radius:10px;border:1px solid var(--border2);
+      background:transparent;color:var(--txt2);font-size:13px;font-weight:600;
+      font-family:'Inter',sans-serif;cursor:pointer;transition:.15s;
+    }
+    .btn-ghost:hover{background:var(--card-hover);color:#fff;}
+
+    /* ----- ITEMS LIST ----- */
+    .list-section{
+      background:var(--card);border:1px solid var(--border);
+      border-radius:16px;overflow:hidden;margin-bottom:24px;
+    }
+    .list-head{
+      display:flex;align-items:center;justify-content:space-between;
+      padding:16px 22px;border-bottom:1px solid var(--border);
+    }
+    .list-head h3{font-size:14px;font-weight:700;color:#fff;}
+    .list-count{
+      font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;
+      background:var(--aqua-soft);color:var(--aqua);
+    }
+    .list-item{
+      display:flex;align-items:flex-start;gap:14px;padding:16px 22px;
+      border-bottom:1px solid var(--border);transition:.15s;
+    }
+    .list-item:last-child{border-bottom:none;}
+    .list-item:hover{background:var(--card-hover);}
+    .list-num{
+      flex-shrink:0;width:28px;height:28px;border-radius:8px;
+      background:rgba(255,255,255,.06);
+      display:flex;align-items:center;justify-content:center;
+      font-size:12px;font-weight:700;color:var(--txt3);margin-top:1px;
+    }
+    .list-body{flex:1;min-width:0;}
+    .list-title{font-size:14px;font-weight:600;color:#fff;line-height:1.5;margin-bottom:5px;}
+    .list-meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;}
+    .pill{
+      display:inline-flex;align-items:center;padding:3px 10px;border-radius:20px;
+      font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;
+    }
+    .pill-teal{color:var(--teal);background:rgba(13,148,136,.15);}
+    .pill-indigo{color:#818cf8;background:rgba(99,102,241,.15);}
+    .pill-amber{color:var(--amber);background:var(--amber-soft);}
+    .pill-green{color:var(--green);background:var(--green-soft);}
+    .pill-aqua{color:var(--aqua);background:var(--aqua-soft);}
+    .list-date{font-size:12px;color:var(--txt3);font-weight:500;}
+    .list-actions{flex-shrink:0;display:flex;gap:6px;align-items:flex-start;}
+    .btn-del{
+      padding:6px 13px;border-radius:8px;cursor:pointer;font-size:12px;font-weight:600;
+      font-family:'Inter',sans-serif;transition:.15s;
+      border:1px solid rgba(244,63,94,.2);background:rgba(244,63,94,.06);color:#fb7185;
+    }
+    .btn-del:hover{background:rgba(244,63,94,.15);border-color:rgba(244,63,94,.4);}
+    .empty-row{
+      padding:40px 22px;text-align:center;
+    }
+    .empty-icon{font-size:28px;margin-bottom:10px;opacity:.35;}
+    .empty-row p{font-size:13px;color:var(--txt3);}
+
+    /* ----- GALLERY ----- */
+    .gal-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;padding:16px 22px;}
+    .gal-cell{
+      position:relative;border-radius:10px;overflow:hidden;
+      aspect-ratio:1;background:rgba(255,255,255,.04);border:1px solid var(--border);
+      transition:.15s;
+    }
+    .gal-cell:hover{border-color:var(--border2);}
+    .gal-cell img{width:100%;height:100%;object-fit:cover;display:block;}
+    .gal-cell-del{
+      position:absolute;top:5px;right:5px;width:22px;height:22px;border-radius:6px;
+      background:rgba(244,63,94,.85);color:#fff;border:none;cursor:pointer;
+      font-size:11px;font-weight:800;display:flex;align-items:center;
+      justify-content:center;transition:.15s;
+    }
+    .gal-cell-del:hover{background:#ef4444;transform:scale(1.05);}
+    .gal-cell-label{
+      position:absolute;bottom:0;left:0;right:0;padding:5px 7px;
+      background:linear-gradient(0deg,rgba(2,12,27,.92) 0%,transparent 100%);
+      font-size:10px;color:var(--txt2);
+      white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+    }
+    .gal-video-bg{
+      width:100%;height:100%;background:rgba(13,148,136,.08);
+      display:flex;align-items:center;justify-content:center;
+    }
+    .gal-play{
+      width:36px;height:36px;border-radius:50%;
+      background:rgba(34,211,238,.8);display:flex;
+      align-items:center;justify-content:center;color:#020c1b;font-size:12px;
+    }
+
+    /* ----- EXPORT BOX ----- */
+    .export-section{
+      background:rgba(34,211,238,.03);border:1px solid rgba(34,211,238,.15);
+      border-radius:16px;padding:22px;margin-bottom:24px;
+    }
+    .export-section-head{display:flex;align-items:center;gap:10px;margin-bottom:8px;}
+    .export-dot{width:8px;height:8px;border-radius:50%;background:var(--aqua);flex-shrink:0;}
+    .export-section-head h4{font-size:13px;font-weight:700;color:var(--aqua);}
+    .export-section p{font-size:12px;color:var(--txt2);line-height:1.7;margin-bottom:16px;}
+    .export-actions{display:flex;gap:8px;flex-wrap:wrap;}
+    .btn-export{
+      padding:9px 18px;border-radius:9px;cursor:pointer;font-size:12px;font-weight:700;
+      font-family:'Inter',sans-serif;transition:.15s;
+      border:1px solid rgba(34,211,238,.3);background:rgba(34,211,238,.08);color:var(--aqua);
+    }
+    .btn-export:hover{background:rgba(34,211,238,.16);}
+    .btn-copy-code{
+      padding:9px 18px;border-radius:9px;cursor:pointer;font-size:12px;font-weight:700;
+      font-family:'Inter',sans-serif;transition:.15s;
+      border:none;background:var(--teal);color:#fff;display:none;
+    }
+    .btn-copy-code:hover{opacity:.85;}
+    .export-out{
+      display:none;margin-top:14px;padding:14px 16px;border-radius:10px;
+      background:rgba(0,0,0,.4);border:1px solid rgba(255,255,255,.07);
+      font-family:'SF Mono','Fira Code',monospace;font-size:11.5px;
+      color:#67e8f9;white-space:pre-wrap;word-break:break-all;
+      max-height:260px;overflow-y:auto;line-height:1.65;
+    }
+
+    /* ----- TOAST ----- */
+    #toast{
+      position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(12px);
+      padding:11px 20px;border-radius:12px;
+      background:rgba(10,20,38,.95);border:1px solid rgba(13,148,136,.4);
+      color:#fff;font-size:13px;font-weight:600;
+      box-shadow:0 8px 32px rgba(0,0,0,.5);
+      opacity:0;transition:.25s cubic-bezier(.4,0,.2,1);pointer-events:none;z-index:9999;
+      display:flex;align-items:center;gap:8px;white-space:nowrap;
+    }
+    #toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+    .toast-dot{width:7px;height:7px;border-radius:50%;background:var(--aqua);flex-shrink:0;}
+
+    /* ----- DIVIDER ----- */
+    .divider{height:1px;background:var(--border);margin:4px 0;}
+
+    /* ===================== RESPONSIVE ===================== */
+
+    /* --- TABLET (≤1024px) --- */
+    @media(max-width:1024px){
+      :root{--sidebar-w:200px;}
+      .nav-item span{font-size:12.5px;}
+      .page-content{padding:22px 20px;}
+      .stats-row{grid-template-columns:1fr 1fr;}
+      .stat-card:last-child{grid-column:span 2;}
+      .form-grid.cols-3{grid-template-columns:1fr 1fr;}
+    }
+
+    /* --- MOBILE (≤768px) --- */
+    @media(max-width:768px){
+      html,body{height:auto;overflow-x:hidden;}
+      #app{height:auto;overflow:visible;display:block;}
+
+      /* hide sidebar on mobile */
+      .sidebar{display:none;}
+
+      /* main fills full width, adds bottom padding for nav bar */
+      .main{
+        margin-left:0;height:auto;overflow-y:visible;
+        padding-bottom:72px;
+      }
+
+      /* sticky topbar on mobile */
+      .topbar{
+        position:sticky;top:0;z-index:100;
+        padding:0 14px;
+      }
+      .topbar-user{display:none;}
+
+      /* page content */
+      .page-content{padding:14px 12px;max-width:100%;}
+
+      /* stats 2-col then 1-col below */
+      .stats-row{grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px;}
+      .stat-card:last-child{grid-column:span 2;}
+      .stat-card{padding:14px;}
+      .stat-icon{width:36px;height:36px;font-size:16px;}
+      .stat-num{font-size:22px;}
+
+      /* form grids all single column */
+      .form-grid.cols-2,.form-grid.cols-3{grid-template-columns:1fr;}
+
+      /* tighten form card */
+      .form-body{padding:14px;}
+      .form-actions{padding:12px 14px;flex-wrap:wrap;gap:8px;}
+      .form-section-head{padding:14px;}
+
+      /* list items wrap on very small */
+      .list-item{padding:12px 14px;gap:10px;}
+      .list-head{padding:12px 14px;}
+      .list-num{display:none;}
+
+      /* gallery grid smaller cells */
+      .gal-grid{grid-template-columns:repeat(auto-fill,minmax(90px,1fr));padding:12px 14px;}
+
+      /* export section */
+      .export-section{padding:16px;}
+      .export-actions{flex-direction:column;gap:8px;}
+      .btn-export,.btn-copy-code{width:100%;text-align:center;}
+
+      /* page head */
+      .page-head{margin-bottom:18px;}
+      .page-head h1{font-size:18px;}
+
+      /* MOBILE BOTTOM NAV */
+      .mobile-nav{display:flex;}
+    }
+
+    /* --- SMALL PHONES (≤400px) --- */
+    @media(max-width:400px){
+      .stats-row{grid-template-columns:1fr;}
+      .stat-card:last-child{grid-column:span 1;}
+      .topbar-title{font-size:14px;}
+      .list-title{font-size:13px;}
+    }
+
+    /* ---- MOBILE BOTTOM NAV ---- */
+    .mobile-nav{
+      display:none; /* shown via media query */
+      position:fixed;bottom:0;left:0;right:0;z-index:300;
+      background:var(--surface);border-top:1px solid var(--border2);
+      height:62px;
+      align-items:stretch;
+      box-shadow:0 -4px 24px rgba(0,0,0,.4);
+    }
+    .mob-nav-item{
+      flex:1;display:flex;flex-direction:column;align-items:center;
+      justify-content:center;gap:3px;cursor:pointer;
+      color:var(--txt3);font-size:10px;font-weight:700;
+      letter-spacing:.5px;text-transform:uppercase;
+      transition:.15s;padding:6px 0;
+      border-top:2px solid transparent;
+    }
+    .mob-nav-item:hover{color:var(--txt2);}
+    .mob-nav-item.active{color:var(--aqua);border-top-color:var(--aqua);}
+    .mob-nav-icon{font-size:20px;line-height:1;}
+  </style>
+</head>
+<body>
+
+<!-- ==================== LOGIN ==================== -->
+<div id="login-screen">
+  <div class="login-bg"></div>
+  <div class="login-wrap">
+    <div class="login-logo-row">
+      <div class="login-logo-icon">AT</div>
+      <div>
+        <div class="login-logo-text">ATES Admin</div>
+        <div class="login-logo-sub">Content Management System</div>
+      </div>
+    </div>
+    <div class="login-card">
+      <h2>Welcome back</h2>
+      <p>Sign in to manage your website content — news, events, and gallery.</p>
+      <div class="input-wrap">
+        <label>Admin Password</label>
+        <input type="password" id="pwd-input" placeholder="Enter password" onkeydown="if(event.key==='Enter')doLogin()">
+      </div>
+      <button class="btn-signin" onclick="doLogin()">Sign In</button>
+      <div class="login-err" id="login-err">Incorrect password. Please try again.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== APP ==================== -->
+<div id="app">
+
+  <!-- SIDEBAR -->
+  <nav class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="sidebar-logo-icon">AT</div>
+      <div>
+        <div class="sidebar-logo-name">ATES CMS</div>
+        <div class="sidebar-logo-ver">Content Manager</div>
+      </div>
+    </div>
+
+    <div style="padding:12px;flex:1;overflow-y:auto;">
+      <div class="sidebar-section">Content</div>
+      <div class="nav-item active" id="nav-news" onclick="switchTab('news')">
+        <div class="nav-icon">📰</div>
+        <span>News</span>
+        <div class="nav-badge" id="badge-news">0</div>
+      </div>
+      <div class="nav-item" id="nav-events" onclick="switchTab('events')">
+        <div class="nav-icon">📅</div>
+        <span>Events</span>
+        <div class="nav-badge" id="badge-events">0</div>
+      </div>
+      <div class="nav-item" id="nav-gallery" onclick="switchTab('gallery')">
+        <div class="nav-icon">🖼️</div>
+        <span>Gallery</span>
+        <div class="nav-badge" id="badge-gallery">0</div>
+      </div>
+    </div>
+
+    <div class="sidebar-bottom">
+      <button class="btn-logout" onclick="doLogout()">
+        <span style="font-size:15px;">↩</span>
+        <span>Sign Out</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- MAIN AREA -->
+  <div class="main">
+
+    <!-- TOP BAR -->
+    <div class="topbar">
+      <div>
+        <div class="topbar-title" id="topbar-title">News</div>
+        <div class="topbar-sub" id="topbar-sub">Manage news articles</div>
+      </div>
+      <div class="topbar-right">
+        <div class="topbar-user">
+          <div class="topbar-avatar">A</div>
+          <span class="topbar-uname">Admin</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== NEWS TAB ===== -->
+    <div id="tab-news" class="page-content">
+      <!-- STATS -->
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-icon" style="background:var(--aqua-soft);">📰</div>
+          <div>
+            <div class="stat-num" id="stat-news-count">0</div>
+            <div class="stat-label">Total News Items</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="background:var(--green-soft);">✅</div>
+          <div>
+            <div class="stat-num" id="stat-news-latest">—</div>
+            <div class="stat-label">Latest Entry</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="background:var(--indigo-soft);">🏷️</div>
+          <div>
+            <div class="stat-num" id="stat-news-cats">0</div>
+            <div class="stat-label">Categories Used</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ADD FORM -->
+      <div class="form-section">
+        <div class="form-section-head">
+          <div class="form-section-icon">+</div>
+          <div>
+            <h3>Add News Article</h3>
+            <p>Fill in the details below and click Add.</p>
+          </div>
+        </div>
+        <div class="form-body">
+          <div class="form-grid cols-2" style="margin-bottom:14px;">
+            <div class="field">
+              <label>Category</label>
+              <select id="n-cat">
+                <option value="Conservation">Conservation</option>
+                <option value="Education">Education</option>
+                <option value="Research">Research</option>
+                <option value="Community">Community</option>
+                <option value="Field">Field</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Date</label>
+              <input type="text" id="n-date" placeholder="e.g. July 2026">
+            </div>
+          </div>
+          <div class="field">
+            <label>Headline</label>
+            <textarea id="n-headline" placeholder="Enter the full news headline..."></textarea>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button class="btn-primary" onclick="addNews()">Add News Item</button>
+          <button class="btn-ghost" onclick="clearNews()">Clear</button>
+        </div>
+      </div>
+
+      <!-- LIST -->
+      <div class="list-section">
+        <div class="list-head">
+          <h3>All News Items</h3>
+          <span class="list-count" id="list-count-news">0 items</span>
+        </div>
+        <div id="news-list"></div>
+      </div>
+
+      <!-- EXPORT -->
+      <div class="export-section">
+        <div class="export-section-head">
+          <div class="export-dot"></div>
+          <h4>Publish to Website</h4>
+        </div>
+        <p>When ready to go live, click <strong>Generate HTML</strong> to get the code. Copy and paste it into <strong>index.html</strong> inside the News column, after the last existing news item. Then save and push to GitHub.</p>
+        <div class="export-actions">
+          <button class="btn-export" onclick="exportNews()">Generate HTML</button>
+          <button class="btn-copy-code" id="news-copy-btn" onclick="copyCode('news-export-out','news-copy-btn')">Copy Code</button>
+        </div>
+        <div class="export-out" id="news-export-out"></div>
+      </div>
+    </div>
+
+    <!-- ===== EVENTS TAB ===== -->
+    <div id="tab-events" class="page-content" style="display:none;">
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-icon" style="background:var(--indigo-soft);">📅</div>
+          <div>
+            <div class="stat-num" id="stat-events-count">0</div>
+            <div class="stat-label">Total Events</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="background:var(--amber-soft);">📍</div>
+          <div>
+            <div class="stat-num" id="stat-events-next">—</div>
+            <div class="stat-label">Next Event</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="background:var(--teal);opacity:.7;">🏷️</div>
+          <div>
+            <div class="stat-num" id="stat-events-types">0</div>
+            <div class="stat-label">Event Types</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <div class="form-section-head">
+          <div class="form-section-icon">+</div>
+          <div>
+            <h3>Add Event</h3>
+            <p>All fields except Location are required.</p>
+          </div>
+        </div>
+        <div class="form-body">
+          <div class="form-grid cols-3" style="margin-bottom:14px;">
+            <div class="field">
+              <label>Day</label>
+              <input type="text" id="e-day" placeholder="14">
+            </div>
+            <div class="field">
+              <label>Month</label>
+              <input type="text" id="e-month" placeholder="Aug">
+            </div>
+            <div class="field">
+              <label>Type / Tag</label>
+              <select id="e-tag">
+                <option value="Field">Field</option>
+                <option value="Workshop">Workshop</option>
+                <option value="Research">Research</option>
+                <option value="Community">Community</option>
+                <option value="Education">Education</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-grid cols-2">
+            <div class="field">
+              <label>Event Title</label>
+              <input type="text" id="e-title" placeholder="Name of the event">
+            </div>
+            <div class="field">
+              <label>Location</label>
+              <input type="text" id="e-location" placeholder="City, State">
+            </div>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button class="btn-primary" onclick="addEvent()">Add Event</button>
+          <button class="btn-ghost" onclick="clearEvent()">Clear</button>
+        </div>
+      </div>
+
+      <div class="list-section">
+        <div class="list-head">
+          <h3>All Events</h3>
+          <span class="list-count" id="list-count-events">0 items</span>
+        </div>
+        <div id="events-list"></div>
+      </div>
+
+      <div class="export-section">
+        <div class="export-section-head">
+          <div class="export-dot"></div>
+          <h4>Publish to Website</h4>
+        </div>
+        <p>Click <strong>Generate HTML</strong>, then copy and paste the code into <strong>index.html</strong> inside the Upcoming Events column, after the last existing event entry.</p>
+        <div class="export-actions">
+          <button class="btn-export" onclick="exportEvents()">Generate HTML</button>
+          <button class="btn-copy-code" id="events-copy-btn" onclick="copyCode('events-export-out','events-copy-btn')">Copy Code</button>
+        </div>
+        <div class="export-out" id="events-export-out"></div>
+      </div>
+    </div>
+
+    <!-- ===== GALLERY TAB ===== -->
+    <div id="tab-gallery" class="page-content" style="display:none;">
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-icon" style="background:var(--aqua-soft);">🖼️</div>
+          <div>
+            <div class="stat-num" id="stat-gal-count">0</div>
+            <div class="stat-label">Total Items</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="background:var(--rose-soft);">📸</div>
+          <div>
+            <div class="stat-num" id="stat-gal-pics">0</div>
+            <div class="stat-label">Pictures</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="background:var(--indigo-soft);">🎬</div>
+          <div>
+            <div class="stat-num" id="stat-gal-vids">0</div>
+            <div class="stat-label">Videos</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <div class="form-section-head">
+          <div class="form-section-icon">+</div>
+          <div>
+            <h3>Add Gallery Item</h3>
+            <p>Upload the image file to the GitHub repo first, then enter the path.</p>
+          </div>
+        </div>
+        <div class="form-body">
+          <div class="form-grid cols-2" style="margin-bottom:14px;">
+            <div class="field">
+              <label>File Path or URL</label>
+              <input type="text" id="g-src" placeholder="Image/Gallery/29.jpg">
+            </div>
+            <div class="field">
+              <label>Type</label>
+              <select id="g-type">
+                <option value="picture">Picture</option>
+                <option value="video">Video</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label>Caption (optional)</label>
+            <input type="text" id="g-caption" placeholder="Short description of this image">
+          </div>
+        </div>
+        <div class="form-actions">
+          <button class="btn-primary" onclick="addGallery()">Add to Gallery</button>
+          <button class="btn-ghost" onclick="clearGallery()">Clear</button>
+        </div>
+      </div>
+
+      <div class="list-section">
+        <div class="list-head">
+          <h3>Gallery Items</h3>
+          <span class="list-count" id="list-count-gallery">0 items</span>
+        </div>
+        <div id="gallery-grid-admin"></div>
+        <div id="gallery-empty" style="display:none;">
+          <div class="empty-row">
+            <div class="empty-icon">🖼️</div>
+            <p>No gallery items added yet.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="export-section">
+        <div class="export-section-head">
+          <div class="export-dot"></div>
+          <h4>Publish to Website</h4>
+        </div>
+        <p>Click <strong>Generate HTML</strong>, then paste the code inside <code style="color:var(--aqua);font-size:11px;">&lt;div class="gallery-grid" id="gallery-grid"&gt;</code> in index.html, after the last existing gallery item.</p>
+        <div class="export-actions">
+          <button class="btn-export" onclick="exportGallery()">Generate HTML</button>
+          <button class="btn-copy-code" id="gallery-copy-btn" onclick="copyCode('gallery-export-out','gallery-copy-btn')">Copy Code</button>
+        </div>
+        <div class="export-out" id="gallery-export-out"></div>
+      </div>
+    </div>
+
+  </div><!-- /main -->
+
+  <!-- MOBILE BOTTOM NAV -->
+  <nav class="mobile-nav" id="mobile-nav">
+    <div class="mob-nav-item active" id="mob-nav-news" onclick="switchTab('news')">
+      <div class="mob-nav-icon">📰</div>
+      <span>News</span>
+    </div>
+    <div class="mob-nav-item" id="mob-nav-events" onclick="switchTab('events')">
+      <div class="mob-nav-icon">📅</div>
+      <span>Events</span>
+    </div>
+    <div class="mob-nav-item" id="mob-nav-gallery" onclick="switchTab('gallery')">
+      <div class="mob-nav-icon">🖼️</div>
+      <span>Gallery</span>
+    </div>
+  </nav>
+
+</div><!-- /app -->
+
+<div id="toast"><div class="toast-dot"></div><span id="toast-msg">Done</span></div>
+
+<script>
+  const PASS = 'ATES2026';
+  const KEYS = { news:'ates_news', events:'ates_events', gallery:'ates_gallery' };
+  let _tab = 'news';
+
+  /* ---- AUTH ---- */
+  function doLogin() {
+    if (document.getElementById('pwd-input').value === PASS) {
+      document.getElementById('login-screen').style.display = 'none';
+      document.getElementById('app').style.display = 'flex';
+      renderAll(); updateBadges();
+    } else {
+      document.getElementById('login-err').style.display = 'block';
+      document.getElementById('pwd-input').value = '';
+    }
+  }
+  function doLogout() {
+    document.getElementById('app').style.display = 'none';
+    document.getElementById('login-screen').style.display = 'flex';
+    document.getElementById('pwd-input').value = '';
+    document.getElementById('login-err').style.display = 'none';
+  }
+
+  /* ---- TAB SWITCH ---- */
+  const TAB_META = {
+    news:    { title:'News',    sub:'Manage news articles' },
+    events:  { title:'Events',  sub:'Manage upcoming events' },
+    gallery: { title:'Gallery', sub:'Manage gallery images and videos' }
+  };
+  function switchTab(name) {
+    _tab = name;
+    ['news','events','gallery'].forEach(t => {
+      document.getElementById('tab-'+t).style.display = t===name ? 'block' : 'none';
+      document.getElementById('nav-'+t).classList.toggle('active', t===name);
+      const mob = document.getElementById('mob-nav-'+t);
+      if (mob) mob.classList.toggle('active', t===name);
+    });
+    document.getElementById('topbar-title').textContent = TAB_META[name].title;
+    document.getElementById('topbar-sub').textContent   = TAB_META[name].sub;
+    // scroll to top on tab switch (mobile)
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+
+  /* ---- STORAGE ---- */
+  function load(key) { try { return JSON.parse(localStorage.getItem(key)||'[]'); } catch { return []; } }
+  function save(key,data) { localStorage.setItem(key,JSON.stringify(data)); }
+
+  /* ---- TOAST ---- */
+  let _toastT;
+  function toast(msg) {
+    document.getElementById('toast-msg').textContent = msg;
+    const t = document.getElementById('toast');
+    t.classList.add('show');
+    clearTimeout(_toastT);
+    _toastT = setTimeout(() => t.classList.remove('show'), 2400);
+  }
+
+  /* ---- PILL HELPER ---- */
+  function pillClass(tag) {
+    const m = {Conservation:'teal',Education:'indigo',Field:'teal',Workshop:'indigo',Research:'amber',Community:'green'};
+    return 'pill pill-'+(m[tag]||'aqua');
+  }
+  function tagColorStyle(tag) {
+    const m = {
+      Conservation:'color:#0d9488;background:rgba(13,148,136,.18)',
+      Education:'color:#818cf8;background:rgba(99,102,241,.18)',
+      Field:'color:#0d9488;background:rgba(13,148,136,.18)',
+      Workshop:'color:#818cf8;background:rgba(99,102,241,.18)',
+      Research:'color:#f59e0b;background:rgba(245,158,11,.18)',
+      Community:'color:#10b981;background:rgba(16,185,129,.18)'
+    };
+    return m[tag]||'color:#22d3ee;background:rgba(34,211,238,.15)';
+  }
+
+  /* ---- BADGES ---- */
+  function updateBadges() {
+    ['news','events','gallery'].forEach(k => {
+      document.getElementById('badge-'+k).textContent = load(KEYS[k]).length;
+    });
+  }
+
+  /* ======== NEWS ======== */
+  function addNews() {
+    const cat=document.getElementById('n-cat').value.trim();
+    const date=document.getElementById('n-date').value.trim();
+    const headline=document.getElementById('n-headline').value.trim();
+    if (!headline) { toast('Please enter a headline'); return; }
+    const items=load(KEYS.news);
+    items.unshift({id:Date.now(),cat,date,headline});
+    save(KEYS.news,items);
+    document.getElementById('n-date').value='';
+    document.getElementById('n-headline').value='';
+    renderNews(); updateBadges();
+    toast('News item added');
+  }
+  function clearNews() {
+    document.getElementById('n-date').value='';
+    document.getElementById('n-headline').value='';
+  }
+  function deleteNews(id) {
+    if (!confirm('Delete this news item?')) return;
+    save(KEYS.news, load(KEYS.news).filter(i=>i.id!==id));
+    renderNews(); updateBadges(); toast('Deleted');
+  }
+  function renderNews() {
+    const items=load(KEYS.news);
+    const el=document.getElementById('news-list');
+    // stats
+    document.getElementById('stat-news-count').textContent=items.length;
+    document.getElementById('stat-news-latest').textContent=items.length?items[0].date||'—':'—';
+    const cats=new Set(items.map(i=>i.cat));
+    document.getElementById('stat-news-cats').textContent=cats.size||0;
+    document.getElementById('list-count-news').textContent=items.length+' item'+(items.length!==1?'s':'');
+    if (!items.length) {
+      el.innerHTML='<div class="empty-row"><div class="empty-icon">📰</div><p>No news items yet. Add one above.</p></div>';
+      return;
+    }
+    el.innerHTML=items.map((i,n)=>`
+      <div class="list-item">
+        <div class="list-num">${n+1}</div>
+        <div class="list-body">
+          <div class="list-title">${escHtml(i.headline)}</div>
+          <div class="list-meta">
+            <span class="${pillClass(i.cat)}">${escHtml(i.cat)}</span>
+            <span class="list-date">${escHtml(i.date||'')}</span>
+          </div>
+        </div>
+        <div class="list-actions">
+          <button class="btn-del" onclick="deleteNews(${i.id})">Remove</button>
+        </div>
+      </div>`).join('');
+  }
+
+  /* ======== EVENTS ======== */
+  function addEvent() {
+    const day=document.getElementById('e-day').value.trim();
+    const month=document.getElementById('e-month').value.trim();
+    const title=document.getElementById('e-title').value.trim();
+    const location=document.getElementById('e-location').value.trim();
+    const tag=document.getElementById('e-tag').value;
+    if (!title) { toast('Please enter an event title'); return; }
+    const items=load(KEYS.events);
+    items.push({id:Date.now(),day,month,title,location,tag});
+    save(KEYS.events,items);
+    document.getElementById('e-day').value='';
+    document.getElementById('e-month').value='';
+    document.getElementById('e-title').value='';
+    document.getElementById('e-location').value='';
+    renderEvents(); updateBadges(); toast('Event added');
+  }
+  function clearEvent() {
+    ['e-day','e-month','e-title','e-location'].forEach(id=>document.getElementById(id).value='');
+  }
+  function deleteEvent(id) {
+    if (!confirm('Delete this event?')) return;
+    save(KEYS.events, load(KEYS.events).filter(i=>i.id!==id));
+    renderEvents(); updateBadges(); toast('Deleted');
+  }
+  function renderEvents() {
+    const items=load(KEYS.events);
+    const el=document.getElementById('events-list');
+    document.getElementById('stat-events-count').textContent=items.length;
+    document.getElementById('stat-events-next').textContent=items.length?(items[0].day+' '+items[0].month):'—';
+    document.getElementById('stat-events-types').textContent=new Set(items.map(i=>i.tag)).size||0;
+    document.getElementById('list-count-events').textContent=items.length+' item'+(items.length!==1?'s':'');
+    if (!items.length) {
+      el.innerHTML='<div class="empty-row"><div class="empty-icon">📅</div><p>No events yet. Add one above.</p></div>';
+      return;
+    }
+    el.innerHTML=items.map((i,n)=>`
+      <div class="list-item">
+        <div style="text-align:center;flex-shrink:0;min-width:40px;">
+          <div style="font-size:22px;font-weight:800;color:var(--aqua);line-height:1;">${escHtml(i.day)}</div>
+          <div style="font-size:10px;font-weight:700;color:var(--txt3);text-transform:uppercase;letter-spacing:1px;">${escHtml(i.month)}</div>
+        </div>
+        <div class="list-body">
+          <div class="list-title">${escHtml(i.title)}</div>
+          <div class="list-meta">
+            <span class="${pillClass(i.tag)}">${escHtml(i.tag)}</span>
+            <span class="list-date">${escHtml(i.location||'')}</span>
+          </div>
+        </div>
+        <div class="list-actions">
+          <button class="btn-del" onclick="deleteEvent(${i.id})">Remove</button>
+        </div>
+      </div>`).join('');
+  }
+
+  /* ======== GALLERY ======== */
+  function addGallery() {
+    const src=document.getElementById('g-src').value.trim();
+    const type=document.getElementById('g-type').value;
+    const caption=document.getElementById('g-caption').value.trim();
+    if (!src) { toast('Please enter a file path or URL'); return; }
+    const items=load(KEYS.gallery);
+    items.push({id:Date.now(),src,type,caption:caption||'AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE'});
+    save(KEYS.gallery,items);
+    document.getElementById('g-src').value='';
+    document.getElementById('g-caption').value='';
+    renderGallery(); updateBadges(); toast('Gallery item added');
+  }
+  function clearGallery() {
+    document.getElementById('g-src').value='';
+    document.getElementById('g-caption').value='';
+  }
+  function deleteGallery(id) {
+    if (!confirm('Remove this gallery item?')) return;
+    save(KEYS.gallery, load(KEYS.gallery).filter(i=>i.id!==id));
+    renderGallery(); updateBadges(); toast('Removed');
+  }
+  function renderGallery() {
+    const items=load(KEYS.gallery);
+    const grid=document.getElementById('gallery-grid-admin');
+    const empty=document.getElementById('gallery-empty');
+    const pics=items.filter(i=>i.type==='picture').length;
+    const vids=items.filter(i=>i.type==='video').length;
+    document.getElementById('stat-gal-count').textContent=items.length;
+    document.getElementById('stat-gal-pics').textContent=pics;
+    document.getElementById('stat-gal-vids').textContent=vids;
+    document.getElementById('list-count-gallery').textContent=items.length+' item'+(items.length!==1?'s':'');
+    if (!items.length) {
+      grid.innerHTML=''; empty.style.display='block'; return;
+    }
+    empty.style.display='none';
+    grid.innerHTML='<div class="gal-grid">'+items.map(i=>`
+      <div class="gal-cell">
+        ${i.type==='video'
+          ? `<div class="gal-video-bg"><div class="gal-play">&#9654;</div></div>`
+          : `<img src="${escAttr(i.src)}" alt="" loading="lazy" onerror="this.style.opacity='.25'">`
+        }
+        <button class="gal-cell-del" onclick="deleteGallery(${i.id})">&#x2715;</button>
+        <div class="gal-cell-label">${escHtml(i.caption)}</div>
+      </div>`).join('')+'</div>';
+  }
+
+  function renderAll() { renderNews(); renderEvents(); renderGallery(); }
+
+  /* ======== EXPORT ======== */
+  function exportNews() {
+    const items=load(KEYS.news);
+    if (!items.length) { toast('No news items to export'); return; }
+    const html=items.map(i=>`        <div style="padding:26px 30px;background:rgba(255,255,255,.04);border-bottom:1px solid rgba(255,255,255,.07);cursor:pointer;transition:.25s;" onmouseover="this.style.background='rgba(255,255,255,.09)'" onmouseout="this.style.background='rgba(255,255,255,.04)'">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:11px;">
+            <span style="font-size:10px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase;padding:5px 13px;border-radius:20px;${tagColorStyle(i.cat)}">${escHtml(i.cat)}</span>
+            <span style="font-size:12px;color:rgba(255,255,255,.38);font-weight:500;">${escHtml(i.date)}</span>
+          </div>
+          <p style="font-size:16px;font-weight:700;color:#fff;line-height:1.5;margin:0;">${escHtml(i.headline)}</p>
+        </div>`).join('\n');
+    showExport('news-export-out','news-copy-btn',html);
+  }
+
+  function exportEvents() {
+    const items=load(KEYS.events);
+    if (!items.length) { toast('No events to export'); return; }
+    const html=items.map(i=>`        <div style="padding:28px 30px;border-bottom:1px solid rgba(255,255,255,.07);display:flex;gap:22px;align-items:center;cursor:pointer;transition:.25s;background:rgba(255,255,255,.04);" onmouseover="this.style.background='rgba(255,255,255,.09)'" onmouseout="this.style.background='rgba(255,255,255,.04)'">
+          <div style="text-align:center;flex-shrink:0;min-width:46px;">
+            <div style="font-family:'Playfair Display',serif;font-size:32px;font-weight:700;color:var(--aqua);line-height:1;">${escHtml(i.day)}</div>
+            <div style="font-size:10px;font-weight:700;color:rgba(255,255,255,.38);text-transform:uppercase;letter-spacing:1px;margin-top:2px;">${escHtml(i.month)}</div>
+          </div>
+          <div style="width:1px;height:44px;background:rgba(255,255,255,.1);flex-shrink:0;"></div>
+          <div style="flex:1;">
+            <p style="font-size:15px;font-weight:700;color:#fff;margin:0 0 5px;">${escHtml(i.title)}</p>
+            <p style="font-size:15px;font-weight:700;color:#fff;margin:0;">${escHtml(i.location)}</p>
+          </div>
+          <span style="font-size:10px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;padding:5px 13px;border-radius:20px;white-space:nowrap;${tagColorStyle(i.tag)}">${escHtml(i.tag)}</span>
+        </div>`).join('\n');
+    showExport('events-export-out','events-copy-btn',html);
+  }
+
+  function exportGallery() {
+    const items=load(KEYS.gallery);
+    if (!items.length) { toast('No gallery items to export'); return; }
+    const html=items.map(i=>{
+      const cap=escHtml(i.caption||'AQUALIFE AND ENVIRONMENTAL STEWARDSHIP INITIATIVE');
+      if (i.type==='video') return `        <div class="gallery-item gallery-item-video" data-cat="video" onclick="openLightbox('${escAttr(i.src)}','${cap}')"><div class="play-icon"><i class="fa-solid fa-play"></i></div><div class="gallery-item-overlay"><span>${cap}</span></div></div>`;
+      return `        <div class="gallery-item" data-cat="picture" onclick="openLightbox('${escAttr(i.src)}','${cap}')"><img src="${escAttr(i.src)}" alt="Gallery" loading="lazy"><div class="gallery-item-overlay"><span>${cap}</span></div></div>`;
+    }).join('\n');
+    showExport('gallery-export-out','gallery-copy-btn',html);
+  }
+
+  function showExport(outId,btnId,html) {
+    const out=document.getElementById(outId);
+    const btn=document.getElementById(btnId);
+    out.textContent=html;
+    out.style.display='block';
+    btn.style.display='inline-block';
+    out.scrollIntoView({behavior:'smooth',block:'nearest'});
+  }
+
+  function copyCode(outId,btnId) {
+    const text=document.getElementById(outId).textContent;
+    navigator.clipboard.writeText(text).then(()=>{
+      const btn=document.getElementById(btnId);
+      const orig=btn.textContent;
+      btn.textContent='Copied!';
+      setTimeout(()=>{ btn.textContent=orig; },2200);
+      toast('Code copied to clipboard');
+    }).catch(()=>{
+      alert('Select the code above and copy manually (Ctrl+A then Ctrl+C).');
+    });
+  }
+
+  function escHtml(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function escAttr(s){ return String(s||'').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
+</script>
+</body>
+</html>
